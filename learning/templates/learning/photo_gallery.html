@@ -1,0 +1,25 @@
+{% load static %}
+<section class="photo-gallery" aria-label="Solar System photo journal">
+    <div class="gallery-intro">
+        <div><p class="eyebrow">THE SOLAR SYSTEM PHOTO JOURNAL</p><h2>{{ gallery_title }}</h2></div>
+        <p>Spacecraft photography brings distant places into focus. Explore these NASA images, read the story behind each view, and choose a detail to investigate. Some views combine multiple photographs into a mosaic or reconstructed globe.</p>
+    </div>
+    <div class="photo-grid">
+        {% for photo in space_photos %}
+        <figure class="photo-story">
+            <a class="photo-view" href="{% static photo.image %}" target="_blank" rel="noopener" aria-label="Open the full {{ photo.name }} image in a new tab">
+                <img src="{% static photo.image %}" alt="{{ photo.alt }}" loading="lazy" decoding="async" width="640" height="420">
+                <span class="photo-tag">{{ photo.name }} <span aria-hidden="true">&#8599;</span></span>
+            </a>
+            <figcaption>
+                <p class="eyebrow">{{ photo.label }}</p>
+                <h3>{{ photo.title }}</h3>
+                <p class="photo-description">{{ photo.caption }}</p>
+                <p class="photo-prompt">{{ photo.prompt }}</p>
+                <p class="photo-credit">Image: {{ photo.credit }} <a href="{{ photo.source }}" target="_blank" rel="noopener">NASA image story <span class="visually-hidden">for {{ photo.name }} (opens in a new tab)</span><span aria-hidden="true">&#8599;</span></a></p>
+            </figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+    <a class="gallery-launch" href="{% url 'learning:solar_system' %}"><span><strong>Ready to go beyond the photographs?</strong><span>Launch the Solar System explorer to meet all eight planets and take a closer look at each world.</span></span><span class="launch-arrow" aria-hidden="true">&#8599;</span></a>
+</section>

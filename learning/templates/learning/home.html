@@ -2,12 +2,17 @@
 {% load static %}
 {% block title %}Study Hub | Start exploring{% endblock %}
 {% block content %}
-<main class="page-shell">
+<main class="page-shell home-page">
+    <div class="page-intro"><span>YOUR SPACE TO GROW</span><a href="#subjects-title">Find your next discovery ↓</a></div>
     <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
+            {% if user.is_authenticated %}
+                <p class="student-greeting">Welcome, {{ user.get_username }}!</p>
+            {% endif %}
             <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> YOUR LEARNING STARTS HERE</p>
             <h1 id="page-title">Make room<br>for <em>wonder.</em></h1>
             <p class="hero-summary">A calm place to follow your curiosity, one subject at a time.</p>
+            <p class="hero-detail">Take a closer look at a distant planet, follow a question into Science Study, or settle into a focused learning session. Every discovery starts with something you notice.</p>
             <a class="primary-link" href="{% url 'learning:science' %}">
                 <span>Science Study</span>
                 <span class="link-arrow" aria-hidden="true">&#8599;</span>
@@ -18,10 +23,31 @@
             </a>
             <p class="hero-footnote">START WITH THE WORLD AROUND YOU</p>
         </div>
-        <figure class="hero-image">
-            <img src="{% static 'assets/jupiter.jpg' %}" alt="The cloud bands and storms of Jupiter">
-            <figcaption><span>01 / OUR SOLAR SYSTEM</span><span>JUPITER</span></figcaption>
-        </figure>
+        <a class="cosmos-card" href="{% url 'learning:solar_system' %}" aria-label="Launch the interactive Solar System explorer">
+            <span class="cosmos-kicker"><span class="live-dot"></span> INTERACTIVE EXPLORER <span>01 / SPACE</span></span>
+            <span class="orbital-scene" aria-hidden="true">
+                <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+                <span class="planet planet-jupiter"></span><span class="planet planet-earth"></span><span class="planet planet-small"></span>
+                <span class="planet-label">JUPITER</span>
+            </span>
+            <span class="cosmos-copy"><span class="cosmos-heading">Big universe.<br>Meet your neighbourhood.</span><span class="cosmos-description">Eight planets. Endless curiosity.<br>Get closer to the worlds around us.</span></span>
+            <span class="launch-row"><span>Explore the Solar System</span><span class="launch-arrow" aria-hidden="true">↗</span></span>
+        </a>
+    </section>
+
+    <section class="study-tools" aria-label="Your study tools">
+        <div class="discovery-tool">
+            <p class="eyebrow">A SPARK FOR YOUR NEXT SESSION</p>
+            <h2>A question worth exploring.</h2>
+            <p id="discovery-prompt" aria-live="polite">What would you like to discover about Jupiter?</p>
+            <button class="text-button" id="new-prompt" type="button" hidden>Another spark <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="focus-tool" id="focus-tool" hidden>
+            <div><p class="eyebrow">ONE THING AT A TIME</p><h2>A moment to focus.</h2></div>
+            <label class="timer-select">Session <select id="focus-duration"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="25" selected>25 minutes</option></select></label>
+            <div class="timer-row"><span id="focus-clock" class="focus-clock" role="timer" aria-label="Time remaining">25:00</span><button id="focus-toggle" class="timer-button" type="button">Start focus</button><button id="focus-reset" class="text-button" type="button">Reset</button></div>
+            <p id="focus-status" class="tool-note" role="status">A small step makes a good start.</p>
+        </div>
     </section>
 
     <section class="subjects" aria-labelledby="subjects-title">
@@ -52,5 +78,6 @@
             {% endfor %}
         </div>
     </section>
+    {% include 'learning/photo_gallery.html' with gallery_title='Four worlds. A closer look.' %}
 </main>
 {% endblock %}

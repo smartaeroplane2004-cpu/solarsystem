@@ -7,6 +7,8 @@
     <meta name="theme-color" content="#eef3e8">
     <title>{% block title %}Study Hub{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'learning/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'learning/refresh.css' %}">
+    <script src="{% static 'learning/hub.js' %}" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -16,12 +18,23 @@
         </a>
         <nav class="site-nav" aria-label="Main navigation">
             <a class="site-nav-link" href="{% url 'learning:solar_system' %}">
-                <span>Solar System</span>
+                <span>✦ Solar System</span>
                 <span aria-hidden="true">&#8599;</span>
             </a>
         </nav>
-        <span class="header-note">A place for your next question</span>
+        <nav class="account-nav" aria-label="Account">
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'learning:logout' %}">
+                    {% csrf_token %}
+                    <button class="site-nav-link" type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a class="site-nav-link" href="{% url 'learning:login' %}">Log in</a>
+                <a class="site-nav-link" href="{% url 'learning:signup' %}">Sign up</a>
+            {% endif %}
+        </nav>
     </header>
     {% block content %}{% endblock %}
+    <footer class="hub-footer"><span>Study Hub</span><span>A little curiosity. A whole world of possibility.</span></footer>
 </body>
 </html>

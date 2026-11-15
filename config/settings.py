@@ -11,10 +11,18 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
+
+import dj_database_url
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Deployment environment values take precedence over local files.
+load_dotenv(BASE_DIR / '.env.local', override=False)
+load_dotenv(BASE_DIR / '.env', override=False)
 
 
 # Quick-start development settings - unsuitable for production
@@ -82,6 +90,19 @@ DATABASES = {
     }
 }
 
+database_url = os.getenv('DATABASE_URL')
+if database_url:
+    # Migrations need session semantics; normal requests use Neon's pooler.
+    if len(sys.argv) > 1 and sys.argv[1] in {'migrate', 'makemigrations', 'sqlmigrate', 'showmigrations'}:
+        database_url = os.getenv('DATABASE_URL_UNPOOLED') or database_url
+    DATABASES['default'] = dj_database_url.parse(
+        database_url,
+        conn_max_age=0,
+        ssl_require=True,
+    )
+    DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
+    DATABASES['default']['OPTIONS']['connect_timeout'] = 15
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -133,3 +154,7 @@ STORAGES = {
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = 'learning:login'
+LOGIN_REDIRECT_URL = 'learning:home'
+LOGOUT_REDIRECT_URL = 'learning:home'

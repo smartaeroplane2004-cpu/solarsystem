@@ -11,6 +11,21 @@
     --body: "Trebuchet MS", "Lucida Sans Unicode", sans-serif;
 }
 
+.site-header { flex-wrap: wrap; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+.account-nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.account-nav form { margin: 0; }
+.account-nav button { padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+.student-greeting { color: var(--green); overflow-wrap: anywhere; }
+.auth-page { max-width: 560px; padding-top: 40px; padding-bottom: 56px; }
+.auth-page h1 { font-size: clamp(36px, 8vw, 52px); }
+.auth-form label { display: block; margin-bottom: 8px; font-weight: 700; }
+.auth-form input:not([type="hidden"]) { width: 100%; padding: 12px; border: 1px solid var(--muted); background: white; font: inherit; }
+.auth-form .helptext { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.auth-form ul { padding-left: 22px; line-height: 1.6; }
+.auth-form .errorlist { color: #9b2921; }
+.auth-form button { border: 0; font-family: inherit; cursor: pointer; }
+.auth-form input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
 * {
     box-sizing: border-box;
 }

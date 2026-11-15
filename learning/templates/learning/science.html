@@ -11,16 +11,19 @@
             <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> SCIENCE STUDY / SPACE</p>
             <h1 id="page-title">Welcome to<br>our <em>solar system.</em></h1>
             <p class="science-intro">The Sun and its eight planets make a remarkable place to begin exploring science. Start with a question, and see where it takes you.</p>
+            <p class="science-description">Use the photographs below to compare colours, cloud patterns and surface features. Then launch the interactive explorer to move between the planets and connect those details with a bigger picture of our neighbourhood in space.</p>
             <div class="solar-note">
                 <span class="note-label">A GOOD PLACE TO BEGIN</span>
                 <p>One star. Eight planets. Countless things to discover.</p>
             </div>
             <a class="return-link" href="{% url 'learning:home' %}">Back to Study Hub <span aria-hidden="true">&#8594;</span></a>
+            <a class="science-launch" href="{% url 'learning:solar_system' %}"><span>✦ Launch the Solar System explorer</span><span aria-hidden="true">↗</span></a>
         </div>
         <figure class="science-image">
             <img src="{% static 'assets/earth_daymap.jpg' %}" alt="A map of Earth's oceans and continents">
-            <figcaption><span>HOME, IN THE COSMOS</span><span>EARTH / 03</span></figcaption>
+            <figcaption><span>HOME, IN THE COSMOS<br><span class="image-caption-detail">A surface map of Earth reveals the outlines of continents and oceans. Compare this flat map with the Apollo 17 photograph below to see the same world from a different perspective.</span></span><span>EARTH / 03</span></figcaption>
         </figure>
     </section>
+    {% include 'learning/photo_gallery.html' with gallery_title='Learn to look like an explorer.' %}
 </main>
 {% endblock %}

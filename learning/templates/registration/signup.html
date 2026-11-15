@@ -1,0 +1,14 @@
+{% extends 'learning/base.html' %}
+{% block title %}Sign up | Study Hub{% endblock %}
+{% block content %}
+<main class="page-shell auth-page">
+    <h1>Create your account</h1>
+    <p>Choose a username and password to join Study Hub.</p>
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="primary-link" type="submit">Sign up</button>
+    </form>
+    <p>Already have an account? <a href="{% url 'learning:login' %}">Log in</a>.</p>
+</main>
+{% endblock %}
