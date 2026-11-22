@@ -1,4 +1,26 @@
 /* Study Hub: warm paper, forest green, and a window into space. */
+.django-page { max-width: 820px; padding-bottom: 64px; }
+.django-intro { margin: 36px 0 28px; }
+.django-intro h1 { font: 400 clamp(48px, 9vw, 94px)/1 var(--display); margin: 0 0 16px; }
+.django-lesson {
+    margin: 20px 0;
+    padding: clamp(18px, 4vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #ffffff90;
+    line-height: 1.7;
+}
+.django-lesson h2 { font: 400 30px/1.2 var(--display); margin: 0 0 16px; }
+.django-lesson li + li { margin-top: 8px; }
+.django-lesson pre {
+    overflow-x: auto;
+    padding: 16px;
+    border-radius: 10px;
+    background: #142c35;
+    color: #f0f5e9;
+}
+.django-lesson summary { cursor: pointer; padding: 8px 0; }
+.django-lesson a { color: var(--green); text-underline-offset: 3px; }
 .hero-detail, .science-description { max-width: 430px; font-size: 14px; line-height: 1.8; color: var(--muted); margin: 16px 0 0; }
 .image-caption-detail { display: block; max-width: 340px; margin-top: 10px; font-size: 12px; line-height: 1.7; font-weight: 400; }
 .photo-gallery { padding: 22px 0 64px; }

@@ -64,19 +64,23 @@ def home(request):
 			'number': '01',
 			'name': 'Science',
 			'description': 'Explore the world, from atoms to galaxies. Start with our Solar System: compare planetary landscapes, notice patterns and turn your observations into questions.',
-			'available': True,
+			'route': 'learning:science',
 		},
 		{
 			'number': '02',
 			'name': 'Math',
 			'description': 'A new subject is on its way. Look forward to exploring numbers, shapes and patterns, with space to practise your problem-solving skills.',
-			'available': False,
 		},
 		{
 			'number': '03',
 			'name': 'English',
 			'description': 'A new subject is on its way. Get ready to explore words, stories and ideas, and find new ways to express your own point of view.',
-			'available': False,
+		},
+		{
+			'number': '04',
+			'name': 'Django',
+			'description': 'Follow a web request through URLs, views, templates and models, then build your first page.',
+			'route': 'learning:django',
 		},
 	]
 	return render(request, 'learning/home.html', {'subjects': subjects, 'space_photos': SPACE_PHOTOS})

@@ -1,0 +1,51 @@
+{% extends 'learning/base.html' %}
+{% block title %}Django | Study Hub{% endblock %}
+{% block content %}
+<main class="page-shell django-page">
+    <div class="page-intro"><a href="{% url 'learning:home' %}#subjects-title">&larr; All subjects</a></div>
+    <header class="django-intro">
+        <h1>Django</h1>
+        <p>Follow a browser request through a Python web app, then build a page of your own.</p>
+    </header>
+
+    <section class="django-lesson" aria-labelledby="request-title">
+        <h2 id="request-title">Follow a request</h2>
+        <ol>
+            <li><strong>URL pattern.</strong> Django matches the address against the routes in <code>urls.py</code>.</li>
+            <li><strong>View.</strong> The matching Python view receives the request and decides what response to return.</li>
+            <li><strong>Model.</strong> If the view needs saved data, it can query a model, such as a class representing a study note.</li>
+            <li><strong>Template.</strong> The view can pass data to an HTML template and return the rendered page to the browser.</li>
+        </ol>
+    </section>
+
+    <section class="django-lesson" aria-labelledby="practice-title">
+        <h2 id="practice-title">Build a study tip page</h2>
+        <p>In a local copy of Study Hub, add a view to <code>learning/views.py</code>.</p>
+        <pre><code>def study_tip(request):
+    return render(request, "learning/study_tip.html", {
+        "tip": "Try recalling one idea before reopening your notes.",
+    })</code></pre>
+        <p>Add this route inside <code>urlpatterns</code> in <code>learning/urls.py</code>.</p>
+        <pre><code>path("study-tip/", views.study_tip, name="study_tip"),</code></pre>
+        <p>Create <code>learning/templates/learning/study_tip.html</code> with this content.</p>
+        {% verbatim %}
+        <pre><code>&lt;h1&gt;Study tip&lt;/h1&gt;
+&lt;p&gt;{{ tip }}&lt;/p&gt;</code></pre>
+        {% endverbatim %}
+        <p>Start the local Django server with <code>python manage.py runserver</code> and open <code>/study-tip/</code>. Change the tip in the view and refresh to see how the template uses the new value.</p>
+    </section>
+
+    <section class="django-lesson" aria-labelledby="check-title">
+        <h2 id="check-title">Check your understanding</h2>
+        <details>
+            <summary>Where would you change the address from <code>/study-tip/</code> to <code>/practice/</code>?</summary>
+            <p>Change the path in <code>learning/urls.py</code>. You can keep the same view and template.</p>
+        </details>
+        <details>
+            <summary>What would you add to let students save their own tips?</summary>
+            <p>Create a model to store each tip, a migration to create its database table, and a form and view to save validated input.</p>
+        </details>
+        <p><a href="https://docs.djangoproject.com/en/5.2/intro/tutorial01/">Continue with the official Django tutorial &rarr;</a></p>
+    </section>
+</main>
+{% endblock %}
