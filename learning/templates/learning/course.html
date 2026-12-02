@@ -1,0 +1,45 @@
+{% extends 'learning/base.html' %}
+{% block title %}{{ course.name }} | Study Hub{% endblock %}
+{% block content %}
+<main class="page-shell course-page">
+    <header class="course-header">
+        <a href="{% url 'learning:home' %}#subjects-title">All subjects</a>
+        <h1>{{ course.name }}</h1>
+        <p>{{ course.intro }}</p>
+    </header>
+    <nav class="course-outline" aria-label="Course outline">
+        <h2>Course outline</h2>
+        {% for level_id, level_name, lessons in course.levels %}
+            <div>
+                <h3><a href="#{{ level_id }}">{{ level_name }}</a></h3>
+                <ol>
+                    {% for title, paragraphs, exercise, answer in lessons %}
+                        <li><a href="#{{ level_id }}-{{ forloop.counter }}">{{ title }}</a></li>
+                    {% endfor %}
+                </ol>
+            </div>
+        {% endfor %}
+    </nav>
+    {% for level_id, level_name, lessons in course.levels %}
+        <section class="course-level" aria-labelledby="{{ level_id }}">
+            <h2 id="{{ level_id }}">{{ level_name }}</h2>
+            {% for title, paragraphs, exercise, answer in lessons %}
+                <article class="course-lesson" aria-labelledby="{{ level_id }}-{{ forloop.counter }}">
+                    <h3 id="{{ level_id }}-{{ forloop.counter }}">{{ title }}</h3>
+                    {% for paragraph in paragraphs %}
+                        <p>{{ paragraph }}</p>
+                    {% endfor %}
+                    <div class="course-practice">
+                        <h4>Try it</h4>
+                        <p>{{ exercise }}</p>
+                        <details>
+                            <summary>Check your answer</summary>
+                            <p>{{ answer }}</p>
+                        </details>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% endfor %}
+</main>
+{% endblock %}

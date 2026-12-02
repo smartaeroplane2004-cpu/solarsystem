@@ -68,13 +68,15 @@ def home(request):
 		},
 		{
 			'number': '02',
-			'name': 'Math',
-			'description': 'A new subject is on its way. Look forward to exploring numbers, shapes and patterns, with space to practise your problem-solving skills.',
+			'name': 'Mathematics',
+			'description': 'Start with numbers and shapes, then practise algebraic expansion, trigonometry and introductory calculus.',
+			'route': 'learning:mathematics',
 		},
 		{
 			'number': '03',
 			'name': 'English',
-			'description': 'A new subject is on its way. Get ready to explore words, stories and ideas, and find new ways to express your own point of view.',
+			'description': 'Build confidence with sentences and paragraphs, then study essays, poetry and Shakespearean language.',
+			'route': 'learning:english',
 		},
 		{
 			'number': '04',
@@ -88,6 +90,10 @@ def home(request):
 
 def science(request):
 	return render(request, 'learning/science.html', {'space_photos': SPACE_PHOTOS})
+
+def course(request, curriculum):
+    return render(request, 'learning/course.html', {'course': curriculum})
+
 
 def solar_system(request):
     return redirect('/static/solar-system.html')

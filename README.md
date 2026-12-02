@@ -55,7 +55,7 @@ Open **http://127.0.0.1:8000/**. The static Solar Atlas server below does not ru
 - `learning/urls.py` registers these named routes; `learning/views.py` adds the sign-up view. `config/settings.py` defines the login URL and login/logout destinations.
 - `learning/templates/registration/` contains the login and sign-up forms, including field errors, password guidance, and CSRF tokens. The shared base template switches between account links and the logout button. The home template displays the signed-in student's username using Django's existing authentication context processor. The stylesheet styles the forms and allows navigation to wrap on small screens.
 
-The project already enables Django's authentication and session apps, middleware, and password validators. No custom user model or new migrations are needed; `migrate` creates Django's built-in account/session tables. Home and subject pages remain publicly accessible.
+The project uses Django's built-in authentication and sessions. Run `migrate` to set up account, session and Daily Timetable tables. Home and subject pages are public, and each signed-in user manages a private timetable.
 
 Run the local tests with:
 

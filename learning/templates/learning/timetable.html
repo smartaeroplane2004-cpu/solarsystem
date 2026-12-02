@@ -1,0 +1,75 @@
+{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}Daily Timetable | Study Hub{% endblock %}
+{% block content %}
+<main class="page-shell timetable-page">
+    <header class="timetable-hero">
+        <div>
+            <h1>Daily Timetable</h1>
+            <p>Plan your study sessions, keep track of assignments and make room for breaks.</p>
+        </div>
+        <img src="{% static 'assets/earth-night.jpg' %}" alt="" fetchpriority="high">
+    </header>
+    {% url 'learning:timetable' as timetable_url %}
+    <div class="timetable-layout">
+        <section class="timetable-panel" aria-labelledby="day-title">
+            <nav class="timetable-navigation" aria-label="Timetable dates">
+                {% if previous_day %}
+                    <a href="{{ timetable_url }}?day={{ previous_day|date:'Y-m-d' }}">&#8592; Previous day</a>
+                {% endif %}
+                <a href="{{ timetable_url }}?day={{ today|date:'Y-m-d' }}">Today</a>
+                {% if next_day %}
+                    <a href="{{ timetable_url }}?day={{ next_day|date:'Y-m-d' }}">Next day &#8594;</a>
+                {% endif %}
+            </nav>
+            <form class="timetable-date" method="get" action="{{ timetable_url }}">
+                <label for="timetable-day">Go to date</label>
+                <input id="timetable-day" type="date" name="day" value="{{ day|date:'Y-m-d' }}" required>
+                <button type="submit">Go</button>
+            </form>
+            <h2 id="day-title">{{ day|date:'l, j F Y' }}</h2>
+            {% if tasks %}
+                <p>{{ completed_count }} of {{ tasks|length }} complete</p>
+                <ul class="timetable-tasks">
+                    {% for task in tasks %}
+                        <li>
+                            <span class="timetable-time">{{ task.start_time|time:'H:i'|default:'Any time' }}</span>
+                            <div class="timetable-task-copy">
+                                <h3>{{ task.title }}</h3>
+                                {% if task.completed %}<p class="timetable-status">Completed</p>{% endif %}
+                                {% if task.notes %}<p class="timetable-notes">{{ task.notes }}</p>{% endif %}
+                                <div class="timetable-actions">
+                                    <a href="{% url 'learning:edit_task' task.pk %}#task-form">Edit<span class="visually-hidden"> {{ task.title }}</span></a>
+                                    <form method="post" action="{% url 'learning:change_task' task.pk %}">
+                                        {% csrf_token %}
+                                        <button type="submit" name="action" value="toggle">{% if task.completed %}Reopen{% else %}Mark complete{% endif %}<span class="visually-hidden"> {{ task.title }}</span></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No tasks scheduled. Add a task for this day to get started.</p>
+            {% endif %}
+        </section>
+        <section class="timetable-panel" id="task-form" aria-labelledby="task-title">
+            <h2 id="task-title">{% if selected_task %}Edit task{% else %}Add a task{% endif %}</h2>
+            <form class="timetable-form" method="post">
+                {% csrf_token %}
+                {{ form.as_div }}
+                <button class="timetable-submit" type="submit">{% if selected_task %}Save changes{% else %}Add task{% endif %}</button>
+            </form>
+            {% if selected_task %}
+                <div class="timetable-actions timetable-edit-actions">
+                    <a href="{{ timetable_url }}?day={{ day|date:'Y-m-d' }}">Cancel</a>
+                    <form method="post" action="{% url 'learning:change_task' selected_task.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="delete">Delete task</button>
+                    </form>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}

@@ -2,6 +2,8 @@ from django.contrib.auth import SESSION_KEY, get_user_model
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
+from .models import TimetableTask
+
 
 @override_settings(STORAGES={
     'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
@@ -134,3 +136,36 @@ class AuthenticationTests(TestCase):
         }, follow=True)
         self.assertNotContains(response, 'Welcome, newstudent!')
         self.assertNotIn(SESSION_KEY, client.session)
+
+
+@override_settings(STORAGES={
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+})
+class TimetableTests(TestCase):
+    def test_task_workflow_and_account_isolation(self):
+        timetable = reverse('learning:timetable')
+        self.assertRedirects(self.client.get(timetable), f"{reverse('learning:login')}?next={timetable}")
+        owner = get_user_model().objects.create_user(username='owner')
+        other = get_user_model().objects.create_user(username='other')
+        self.client.force_login(owner)
+        response = self.client.post(timetable, {
+            'title': 'Read Macbeth', 'day': '2026-12-03', 'start_time': '09:30', 'notes': 'Act one',
+        }, follow=True)
+        self.assertContains(response, 'Read Macbeth')
+        task = TimetableTask.objects.get(owner=owner)
+        edit = reverse('learning:edit_task', args=[task.pk])
+        change = reverse('learning:change_task', args=[task.pk])
+        self.assertEqual(self.client.get(change).status_code, 405)
+        self.client.post(change, {'action': 'toggle'})
+        response = self.client.post(edit, {'title': 'Read poetry', 'day': '2026-12-04'}, follow=True)
+        self.assertContains(response, 'Read poetry')
+        self.assertContains(response, '1 of 1 complete')
+        self.assertNotContains(self.client.get(f'{timetable}?day=2026-12-03'), 'Read poetry')
+        self.client.force_login(other)
+        self.assertNotContains(self.client.get(f'{timetable}?day=2026-12-04'), 'Read poetry')
+        self.assertEqual(self.client.get(edit).status_code, 404)
+        self.assertEqual(self.client.post(change, {'action': 'delete'}).status_code, 404)
+        self.client.force_login(owner)
+        self.client.post(change, {'action': 'delete'})
+        self.assertFalse(TimetableTask.objects.exists())

@@ -10,26 +10,21 @@
                 <p class="student-greeting">Welcome, {{ user.get_username }}!</p>
             {% endif %}
             <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> YOUR LEARNING STARTS HERE</p>
-            <h1 id="page-title">Make room<br>for <em>wonder.</em></h1>
-            <p class="hero-summary">A calm place to follow your curiosity, one subject at a time.</p>
-            <p class="hero-detail">Take a closer look at a distant planet, follow a question into Science Study, or settle into a focused learning session. Every discovery starts with something you notice.</p>
-            <a class="primary-link" href="{% url 'learning:science' %}">
-                <span>Science Study</span>
+            <h1 id="page-title">Make time<br>to <em>learn.</em></h1>
+            <p class="hero-summary">Pick a subject, make a plan and learn at your own pace.</p>
+            <p class="hero-detail">Practise a new skill in English or Mathematics, explore the Solar System, or plan your next study session.</p>
+            <a class="primary-link" href="#subjects-title">
+                <span>Browse subjects</span>
                 <span class="link-arrow" aria-hidden="true">&#8599;</span>
             </a>
-            <a class="solar-explorer-link" href="{% url 'learning:solar_system' %}">
-                <span>Explore the Solar System</span>
+            <a class="solar-explorer-link" href="{% url 'learning:timetable' %}">
+                <span>Open Daily Timetable</span>
                 <span aria-hidden="true">&#8594;</span>
             </a>
-            <p class="hero-footnote">START WITH THE WORLD AROUND YOU</p>
         </div>
         <a class="cosmos-card" href="{% url 'learning:solar_system' %}" aria-label="Launch the interactive Solar System explorer">
             <span class="cosmos-kicker"><span class="live-dot"></span> INTERACTIVE EXPLORER <span>01 / SPACE</span></span>
-            <span class="orbital-scene" aria-hidden="true">
-                <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
-                <span class="planet planet-jupiter"></span><span class="planet planet-earth"></span><span class="planet planet-small"></span>
-                <span class="planet-label">JUPITER</span>
-            </span>
+            <img class="home-hero-photo" src="{% static 'learning/photos/jupiter.jpg' %}" alt="" fetchpriority="high">
             <span class="cosmos-copy"><span class="cosmos-heading">Big universe.<br>Meet your neighbourhood.</span><span class="cosmos-description">Eight planets. Endless curiosity.<br>Get closer to the worlds around us.</span></span>
             <span class="launch-row"><span>Explore the Solar System</span><span class="launch-arrow" aria-hidden="true">↗</span></span>
         </a>
@@ -75,6 +70,14 @@
                     </div>
                 {% endif %}
             {% endfor %}
+        </div>
+    </section>
+    <section class="home-photo-feature" aria-labelledby="space-feature-title">
+        <img src="{% static 'assets/milky-way.jpg' %}" alt="A dense field of stars in the Milky Way" loading="lazy">
+        <div>
+            <h2 id="space-feature-title">Explore our corner of the galaxy</h2>
+            <p>Visit the planets in the interactive Solar System or look closely at the mission photographs below.</p>
+            <a href="{% url 'learning:solar_system' %}">Open the Solar System explorer &#8594;</a>
         </div>
     </section>
     {% include 'learning/photo_gallery.html' with gallery_title='Four worlds. A closer look.' %}
