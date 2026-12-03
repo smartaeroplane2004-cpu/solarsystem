@@ -2,7 +2,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 from django.views.generic import TemplateView
 
-from . import timetable, views
+from . import chat, missions, timetable, views
 from .english_course import COURSE as ENGLISH_COURSE
 from .mathematics_course import COURSE as MATHEMATICS_COURSE
 
@@ -13,6 +13,8 @@ urlpatterns = [
     path('accounts/login/', LoginView.as_view(), name='login'),
     path('accounts/logout/', LogoutView.as_view(), name='logout'),
     path('', views.home, name='home'),
+    path('api/chat', chat.chat, name='chat'),
+    path('missions/<slug:slug>/', missions.mission, name='mission'),
     path('science/', views.science, name='science'),
     path('english/', views.course, {'curriculum': ENGLISH_COURSE}, name='english'),
     path('mathematics/', views.course, {'curriculum': MATHEMATICS_COURSE}, name='mathematics'),

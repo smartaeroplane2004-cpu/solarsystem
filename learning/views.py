@@ -2,6 +2,8 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 
+from .mission_data import MISSIONS
+
 
 SPACE_PHOTOS = [
     {
@@ -85,7 +87,7 @@ def home(request):
 			'route': 'learning:django',
 		},
 	]
-	return render(request, 'learning/home.html', {'subjects': subjects, 'space_photos': SPACE_PHOTOS})
+	return render(request, 'learning/home.html', {'subjects': subjects, 'space_photos': SPACE_PHOTOS, 'missions': MISSIONS})
 
 
 def science(request):

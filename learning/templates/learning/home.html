@@ -1,6 +1,7 @@
 {% extends 'learning/base.html' %}
 {% load static %}
 {% block title %}Study Hub | Start exploring{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'learning/mission-dashboard.mjs' %}"></script>{% endblock %}
 {% block content %}
 <main class="page-shell home-page">
     <div class="page-intro"><span>YOUR SPACE TO GROW</span><a href="#subjects-title">Find your next discovery ↓</a></div>
@@ -48,10 +49,29 @@
     <section class="subjects" aria-labelledby="subjects-title">
         <div class="section-heading">
             <div>
-                <p class="eyebrow">PICK UP WHERE CURIOSITY LEADS</p>
-                <h2 id="subjects-title">Your subjects</h2>
+                <h2 id="subjects-title">Space Missions</h2>
             </div>
         </div>
+        <div class="mission-grid">
+            {% for slug, mission in missions.items %}
+                <article class="mission-card" data-mission-card="{{ slug }}" data-badge="{{ mission.badge }}">
+                    <img src="{% static mission.image %}" alt="" loading="lazy">
+                    <div class="mission-card-copy">
+                        <p class="eyebrow">{{ mission.subject }}</p>
+                        <h3><a href="{% url 'learning:mission' slug %}">{{ mission.title }}</a></h3>
+                        <p>{{ mission.summary }}</p>
+                        <label>Mission progress <progress value="0" max="4"></progress></label>
+                        <p class="mission-card-progress" data-mission-status>0 of 4 stages complete</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        <section class="mission-badges" aria-labelledby="mission-badges-title">
+            <h3 id="mission-badges-title">Mission Badges</h3>
+            <p data-badge-empty>Complete a final challenge to earn a badge.</p>
+            <ul data-mission-badges></ul>
+        </section>
+        <h3 class="mission-reference-title">Subject reference lessons</h3>
         <div class="subject-list">
             {% for subject in subjects %}
                 {% if subject.route %}

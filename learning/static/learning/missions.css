@@ -1,0 +1,98 @@
+﻿.mission-page { padding-block: 26px 72px; }
+.mission-page [hidden], .mission-tutor [hidden] { display: none !important; }
+.mission-grid, .briefing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 18px; }
+.mission-card, .mission-stage, .mission-badges { background: #ffffffb8; border: 1px solid #dce1d4; border-radius: 18px; }
+.mission-card { overflow: hidden; display: flex; flex-direction: column; }
+.mission-card img { display: block; width: 100%; height: 155px; object-fit: cover; }
+.mission-card-copy { padding: 18px; display: flex; align-items: start; flex-direction: column; flex: 1; }
+.mission-card-copy h3, .mission-badges h3, .mission-reference-title { font: 400 28px/1.12 var(--display, Georgia, serif); margin: 6px 0 10px; }
+.mission-card-copy h3 a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.mission-card-copy p { margin: 0 0 12px; line-height: 1.5; }
+.mission-card-copy label { width: 100%; font-size: .82rem; margin-top: auto; }
+.mission-card-copy .mission-card-progress { font-size: .82rem; color: #4b6056; margin: 2px 0 0; }
+.mission-card progress, .mission-fuel progress, .mission-control progress { display: block; width: 100%; accent-color: #477347; }
+.mission-badges { margin-block: 22px 32px; padding: 18px; }
+.mission-badges ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.mission-badges li { background: #e4edcf; color: #29422e; padding: 8px 13px; border-radius: 999px; }
+.mission-reference-title { margin-bottom: 16px; }
+.mission-hero { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; background: #142c35; color: #f7f7ef; border-radius: 24px; overflow: hidden; margin: 16px 0 24px; }
+.mission-hero div { align-self: center; padding: clamp(20px, 5vw, 52px); }
+.mission-hero h1 { font: 400 clamp(36px, 6vw, 72px)/1.05 var(--display, Georgia, serif); margin: 8px 0 12px; }
+.mission-hero .eyebrow { color: #d7edaa; }
+.mission-hero img { width: 100%; height: 100%; min-height: 200px; max-height: 320px; object-fit: cover; }
+.mission-fuel { display: grid; grid-template-columns: auto minmax(30px, 1fr) auto; gap: 12px; align-items: center; background: #edf1e5; border-radius: 12px; padding: 12px 16px; font-size: .9rem; }
+.mission-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.mission-stages button, .mission-option, .mission-button, .tutor-prompts button, .tutor-form button {
+    padding: 9px 13px; border: 1px solid #aabca8; border-radius: 10px; background: #fff;
+    color: #213f31; font: inherit; cursor: pointer; transition: background-color .18s, border-color .18s;
+}
+.mission-stages button[aria-current="step"], .mission-button, .tutor-form button { background: #234f3b; color: #fff; border-color: #234f3b; }
+.mission-stages button[data-completed]::before { content: '✓ '; }
+.mission-stages button:disabled, .mission-button:disabled, .mission-option:disabled, .tutor-form button:disabled { opacity: .6; cursor: default; }
+.mission-option:hover:not(:disabled), .mission-option[aria-pressed="true"] { background: #e5efd7; border-color: #477347; }
+.mission-stage { padding: clamp(16px, 4vw, 32px); min-height: 260px; animation: mission-enter .2s ease-out; }
+.mission-stage h2 { margin: 0 0 16px; font: 400 clamp(29px, 4vw, 42px)/1.15 var(--display, Georgia, serif); }
+.mission-stage h3 { margin-top: 0; }
+.mission-stage p { line-height: 1.6; }
+.mission-stage button:focus-visible, .mission-stages button:focus-visible, .mission-tutor :focus-visible { outline: 3px solid #c48731; outline-offset: 3px; }
+.briefing-grid { margin-bottom: 16px; }
+.briefing-grid article, .field-question, .lab-output, .game-telemetry > div { background: #edf1e5; border-radius: 12px; padding: 14px; }
+.briefing-grid article p { margin: 0; }
+.mission-control { display: block; max-width: 32rem; margin: 10px 0; }
+.mission-control input, .mission-control select { display: block; width: 100%; accent-color: #477347; margin: 5px 0; }
+.mission-control select { padding: 8px; border: 1px solid #aabca8; border-radius: 8px; background: #fff; font: inherit; }
+.lab-output { display: block; margin: 12px 0; }
+.mission-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.field-question { border: 1px solid #c3d0bc; min-width: 0; margin: 14px 0; }
+.field-question legend { font-weight: 700; }
+.field-question p:empty, .game-announcement:empty, .game-timer:empty, .tutor-status:empty { display: none; }
+.game-timer-choice { display: inline-flex; align-items: center; margin-right: 12px; }
+.game-choices { display: grid; gap: 7px; margin: 12px 0; }
+.game-choices label { display: flex; align-items: center; gap: 8px; width: fit-content; padding: 8px; border: 1px solid #c3d0bc; border-radius: 8px; cursor: pointer; }
+.game-telemetry { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; }
+.game-telemetry dt { font-weight: 700; }
+.game-telemetry dd { margin: 4px 0 0; }
+.game-timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+.lineup-list { display: grid; gap: 8px; padding-left: 28px; max-width: 36rem; }
+.lineup-list li { background: #edf1e5; border-radius: 10px; padding: 7px; }
+.lineup-list li span { display: inline-block; min-width: 7rem; cursor: grab; }
+.lineup-list button { margin-left: 4px; }
+.mission-result { width: min(90vw, 420px); border: 1px solid #769078; border-radius: 18px; background: #f5f8ee; color: #213f31; padding: 24px; }
+.mission-result::backdrop { background: #0b1725ba; }
+.mission-source { font-size: .86rem; }
+.mission-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.mission-tutor {
+    box-sizing: border-box; position: fixed; z-index: 40; right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom)); width: min(400px, calc(100% - 28px));
+    display: flex; align-items: flex-end; flex-direction: column; gap: 8px;
+    color: #eaf4eb; font: 15px/1.45 system-ui, sans-serif; pointer-events: none;
+}
+.mission-tutor *, .mission-tutor *::before, .mission-tutor *::after { box-sizing: border-box; }
+.tutor-panel, .tutor-toggle { pointer-events: auto; }
+.tutor-toggle, .tutor-close { background: #142c35; color: #ecf5da; font: inherit; border: 1px solid #728a79; cursor: pointer; }
+.tutor-toggle { border-radius: 24px; padding: 10px 15px; box-shadow: 0 6px 24px #0004; }
+.tutor-panel { width: 100%; display: flex; flex-direction: column; gap: 8px; max-height: min(575px, calc(100dvh - 80px)); overflow: auto; background: #142c35; border: 1px solid #728a79; border-radius: 16px; padding: 14px; box-shadow: 0 10px 40px #0006; animation: mission-enter .2s ease-out; }
+.tutor-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tutor-heading h2 { font: 600 1.12rem/1.2 system-ui, sans-serif; margin: 0; color: #f5fbec; }
+.tutor-close { border-radius: 8px; padding: 3px 10px; font-size: 1.1rem; }
+.tutor-context, .tutor-status { color: #c0d5cb; font-size: .81rem; margin: 0; }
+.tutor-messages { min-height: 5rem; overflow: auto; padding: 4px; flex: 1; }
+.tutor-message { background: #29474d; color: #f5fbec; border-radius: 9px; margin: 4px 0; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tutor-message-user { margin-left: 20px; background: #3b5b4d; }
+.tutor-prompts { display: flex; flex-wrap: wrap; gap: 5px; }
+.tutor-prompts button { font-size: .78rem; text-align: left; padding: 5px 8px; background: #e5efd7; }
+.tutor-form { display: flex; gap: 6px; margin: 0; }
+.tutor-form input { min-width: 0; flex: 1; padding: 8px; border: 1px solid #aabca8; border-radius: 9px; font: inherit; background: #fff; color: #182e29; }
+@keyframes mission-enter { from { opacity: .6; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 650px) {
+    .mission-hero { grid-template-columns: 1fr; }
+    .mission-hero img { height: 145px; min-height: 0; }
+    .mission-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mission-fuel { grid-template-columns: auto 1fr; }
+    .mission-fuel span { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mission-stage, .tutor-panel { animation: none; }
+    .mission-page button { transition: none; }
+}

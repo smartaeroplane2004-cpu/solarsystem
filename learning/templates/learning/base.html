@@ -9,8 +9,11 @@
     <link rel="stylesheet" href="{% static 'learning/styles.css' %}">
     <link rel="stylesheet" href="{% static 'learning/refresh.css' %}">
     <script src="{% static 'learning/hub.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'learning/missions.css' %}">
+    <script src="{% static 'learning/tutor.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
 </head>
-<body>
+<body data-tutor-context="{% block tutor_context %}general{% endblock %}" data-chat-url="{% url 'learning:chat' %}">
     <header class="site-header">
         <a class="brand" href="{% url 'learning:home' %}">
             <span class="brand-mark" aria-hidden="true">S</span>

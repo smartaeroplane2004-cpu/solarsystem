@@ -1,5 +1,6 @@
 {% extends 'learning/base.html' %}
 {% block title %}{{ course.name }} | Study Hub{% endblock %}
+{% block tutor_context %}{{ course.name|lower }}{% endblock %}
 {% block content %}
 <main class="page-shell course-page">
     <header class="course-header">
@@ -25,7 +26,7 @@
             <h2 id="{{ level_id }}">{{ level_name }}</h2>
             {% for title, paragraphs, exercise, answer in lessons %}
                 <article class="course-lesson" aria-labelledby="{{ level_id }}-{{ forloop.counter }}">
-                    <h3 id="{{ level_id }}-{{ forloop.counter }}">{{ title }}</h3>
+                    <h3 id="{{ level_id }}-{{ forloop.counter }}" data-tutor-lesson>{{ title }}</h3>
                     {% for paragraph in paragraphs %}
                         <p>{{ paragraph }}</p>
                     {% endfor %}

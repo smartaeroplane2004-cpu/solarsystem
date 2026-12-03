@@ -1,0 +1,59 @@
+﻿{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}{{ mission.title }} | Space Missions{% endblock %}
+{% block tutor_context %}mission:{{ slug }}:1{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'learning/mission.mjs' %}"></script>{% endblock %}
+{% block content %}
+<main class="page-shell mission-page">
+    <a class="back-link" href="{% url 'learning:home' %}#subjects-title">← All missions</a>
+    <header class="mission-hero">
+        <div>
+            <p class="eyebrow">{{ mission.subject }}</p>
+            <h1>{{ mission.title }}</h1>
+            <p>{{ mission.summary }}</p>
+        </div>
+        <img src="{% static mission.image %}" alt="" fetchpriority="high">
+    </header>
+    <noscript><p>Enable JavaScript to use the lab, save progress and play the final challenge.</p></noscript>
+    <div id="mission-controls" hidden>
+        <label class="mission-fuel">Rocket fuel <progress id="mission-progress" value="0" max="4"></progress><span id="mission-progress-label" aria-live="polite"></span></label>
+        <nav class="mission-stages" aria-label="Mission stages">
+            <button type="button" data-stage="1">Mission Briefing</button>
+            <button type="button" data-stage="2" disabled>Interactive Lab</button>
+            <button type="button" data-stage="3" disabled>Field Log Check</button>
+            <button type="button" data-stage="4" disabled>Final Mission Challenge</button>
+        </nav>
+    </div>
+    <section id="mission-briefing" class="mission-stage">
+        <h2 tabindex="-1">Mission Briefing</h2>
+        <div class="briefing-grid">
+            {% for title, description in mission.cards %}
+                <article><h3>{{ title }}</h3><p>{{ description }}</p></article>
+            {% endfor %}
+        </div>
+        <button type="button" class="mission-button" id="briefing-next" hidden>Continue to the lab</button>
+    </section>
+    <section id="mission-lab" class="mission-stage" hidden>
+        <h2 tabindex="-1">Interactive Lab</h2>
+        <div id="lab-content"></div>
+        <button type="button" class="mission-button" id="lab-next" disabled>Continue to the field log</button>
+    </section>
+    <section id="mission-field" class="mission-stage" hidden>
+        <h2 tabindex="-1">Field Log Check</h2>
+        <div id="field-content"></div>
+        <button type="button" class="mission-button" id="field-next" disabled>Unlock the final challenge</button>
+    </section>
+    <section id="mission-final" class="mission-stage" hidden>
+        <h2 tabindex="-1">Final Mission Challenge</h2>
+        <h3>{{ game_name }}</h3>
+        <div id="mission-game"></div>
+    </section>
+    <dialog id="mission-result" class="mission-result" aria-labelledby="mission-result-title">
+        <h2 id="mission-result-title"></h2>
+        <p id="mission-result-score"></p>
+        <form method="dialog"><button class="mission-button">Back to challenge</button></form>
+    </dialog>
+    {% if mission.subject == 'Science' %}<p class="mission-source">Approximate planetary data from the <a href="{{ planet_source }}">NASA Planetary Fact Sheet</a>.</p>{% endif %}
+</main>
+{{ mission_config|json_script:"mission-config" }}
+{% endblock %}

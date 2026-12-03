@@ -21,6 +21,33 @@ $env:DJANGO_DEBUG = 'True'
 
 For Vercel, supply `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and a stable random `DJANGO_SECRET_KEY` through project environment settings. Keep `DJANGO_DEBUG=False`, configure your allowed hosts, and apply migrations separately before serving traffic. `neon deploy` deploys Neon configuration; it does not publish the Django website or set Vercel's environment variables.
 
+## Space Missions and Mission Control AI
+
+Open **Space Missions** on the home page to start a mission. Finish the briefing,
+interact with the lab, and pass the field log to unlock the game. Get at least
+two of three rounds right to earn the badge. Players can turn off the countdown
+before starting. Progress, badges and high scores are saved in the current
+browser, and are independent of the account's Daily Timetable.
+
+The tutor's same-origin Django endpoint is `/api/chat`. It uses built-in practice
+replies without credentials. To enable live replies for signed-in learners, add
+the following server-side values in your ignored `.env.local` for local development
+or in Vercel's project environment variables for production, then redeploy.
+
+- Set `OPENAI_API_KEY` and optionally `MISSION_AI_MODEL` (defaults to `gpt-4.1-mini`).
+- For an existing Neon AI Gateway, set `NEON_AI_GATEWAY_BASE_URL` to the bare branch
+  gateway URL, `NEON_AI_GATEWAY_TOKEN` to the token, and `MISSION_AI_MODEL` to an
+  enabled model ID from your gateway. Leave `OPENAI_API_KEY` unset to use Neon.
+
+The tutor uses a timeout and falls back to practice replies if the provider is
+unavailable. Live messages send the selected topic and up to three recent turns
+to the configured provider. The Django cache limit is per running process.
+Use a provider budget or a shared rate limit for an installation with multiple
+workers.
+
+Provider documentation is available from [OpenAI](https://platform.openai.com/docs/api-reference/chat)
+and [Neon](https://neon.com/docs/ai-gateway).
+
 ## Home page features
 
 Home and Science also include a four-image NASA photo journal with longer captions, observation prompts, source credits and links to open each image. Photos are stored locally in `learning/static/learning/photos/`; `SOURCES.md` records their provenance. Descriptions distinguish individual photographs from mosaics and reconstructed views.

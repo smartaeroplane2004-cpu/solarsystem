@@ -169,3 +169,62 @@ class TimetableTests(TestCase):
         self.client.force_login(owner)
         self.client.post(change, {'action': 'delete'})
         self.assertFalse(TimetableTask.objects.exists())
+
+@override_settings(STORAGES={
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+})
+class MissionTests(TestCase):
+    def test_dashboard_links_every_mission_and_unknown_mission_returns_404(self):
+        from .mission_data import MISSIONS
+
+        home = self.client.get(reverse('learning:home'))
+        for slug, mission in MISSIONS.items():
+            with self.subTest(slug=slug):
+                path = reverse('learning:mission', args=[slug])
+                self.assertContains(home, path)
+                page = self.client.get(path)
+                self.assertContains(page, mission['title'])
+                self.assertContains(page, 'Final Mission Challenge')
+        self.assertEqual(self.client.get(reverse('learning:mission', args=['unknown'])).status_code, 404)
+
+    def test_tutor_context_csrf_and_practice_reply(self):
+        import json
+        from unittest.mock import patch
+
+        client = Client(enforce_csrf_checks=True)
+        path = reverse('learning:chat')
+        context = client.get(path, {'context': 'planet:mars'}).json()
+        self.assertEqual(context['persona'], 'Mars Rover')
+        self.assertEqual(len(context['prompts']), 3)
+        lesson = client.get(path, {'context': 'english:advanced-1'}).json()
+        self.assertEqual(lesson['label'], 'Shakespearean language and word order')
+        solar = client.get(path, {'context': 'planet:sun'}).json()
+        self.assertEqual(solar['persona'], 'Solar Physicist')
+
+        data = json.dumps({'context': 'mission:rover:4', 'message': 'Give me the answer'})
+        self.assertEqual(client.post(path, data, content_type='application/json').status_code, 403)
+        with patch('learning.chat.model_settings', return_value=None):
+            response = client.post(path, data, content_type='application/json',
+                                   headers={'X-CSRFToken': context['csrfToken']})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['mode'], 'practice')
+        self.assertIn('Which clue', response.json()['reply'])
+
+    def test_live_tutor_receives_context_and_uses_fallback_on_provider_failure(self):
+        import json
+        from urllib.error import URLError
+        from unittest.mock import patch
+
+        path = reverse('learning:chat')
+        self.client.force_login(get_user_model().objects.create_user(username='cadet'))
+        data = json.dumps({'context': 'planet:mars', 'message': 'How could I compare this planet to Earth?'})
+        settings = ('test-key', 'https://example.test/v1', 'test-model')
+        with patch('learning.chat.model_settings', return_value=settings):
+            with patch('learning.chat.model_reply', return_value='Which property will you compare first?') as provider:
+                response = self.client.post(path, data, content_type='application/json')
+                self.assertEqual(response.json()['mode'], 'live')
+                self.assertEqual(provider.call_args.args[1]['persona'], 'Mars Rover')
+            with patch('learning.chat.model_reply', side_effect=URLError('test timeout')):
+                response = self.client.post(path, data, content_type='application/json')
+                self.assertEqual(response.json()['mode'], 'practice')
