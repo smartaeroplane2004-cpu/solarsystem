@@ -1,4 +1,4 @@
-﻿COURSE = {
+COURSE = {
     'name': 'English',
     'intro': 'Build confidence with sentences and reading, then move into analytical essays, Shakespeare and advanced writing.',
     'levels': [
@@ -18,6 +18,11 @@
                 'Use nearby words, word parts and a dictionary to check unfamiliar vocabulary. In “The path was impassable after the flood, so we turned back”, the retreat suggests the path could not be crossed. The prefix im- means not here, and -able means capable of being.',
             ], 'What can you infer from “Jo slipped the unopened letter into a drawer and turned the key”? Give a clue.',
              'Jo may want to keep the letter private. Locking the drawer supports this inference, although the reason is unknown.'),
+            ('Phonics and sound patterns', [
+                'A phoneme is a sound. A grapheme is a letter or group of letters used to write a sound. In ship, sh works together to spell the first sound. Say each sound separately, then blend them together to read the word.',
+                'Rhyme is about sound. Ship and lip rhyme because their ending sounds match. When spelling a new word, say it slowly, identify each sound and choose the letter pattern you know.',
+            ], 'Say the sounds in chop, then name a word beginning with the same sound.',
+             'Ch, o and p. Chip starts with the same ch sound.'),
         ]),
         ('developing', 'Developing', [
             ('Paragraph structure and cohesion', [

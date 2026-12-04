@@ -1,0 +1,83 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="book" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#ffd4a8"/>
+      <circle cx="188" cy="31" r="20" fill="#ffee99"/>
+      <path d="M0 105Q50 66 100 104Q160 65 240 103V128H0Z" fill="#e7927f"/>
+      <path d="M49 53Q88 37 120 60Q152 37 191 53V108Q152 91 120 113Q88 91 49 108Z" fill="#7846a4"/>
+      <path d="M56 45Q87 34 120 55Q151 34 184 45V97Q150 85 120 105Q88 85 56 97Z" fill="#fff6dc" stroke="#583558" stroke-width="3"/>
+      <path d="M120 55v49M68 61q21-4 39 7m-39 7q21-4 39 7m26-14q18-11 39-7m-39 21q18-11 39-7" fill="none" stroke="#9b5e8a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M31 20l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff7c5"/>
+    </symbol>
+    <symbol id="pencil" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#f7bed3"/>
+      <path d="M0 30Q65 72 130 18T240 20M0 94Q65 136 130 82T240 84" fill="none" stroke="#fce6d1" stroke-width="16"/>
+      <rect x="44" y="25" width="116" height="82" rx="10" fill="#fff4cb" stroke="#7a4e82" stroke-width="4"/>
+      <path d="M67 48h73m-73 15h60M67 79h42" stroke="#c48bb3" stroke-width="4" stroke-linecap="round"/>
+      <path d="m108 99 10-24 69-49 16 22-69 49Z" fill="#fcd258" stroke="#7a4e82" stroke-width="4" stroke-linejoin="round"/>
+      <path d="m108 99 26-2-16-22Z" fill="#fff1ce" stroke="#7a4e82" stroke-width="4"/>
+    </symbol>
+    <symbol id="fish" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#71decf"/>
+      <path d="M0 55q30-18 60 0t60 0 60 0 60 0v73H0Z" fill="#369dc6"/>
+      <path d="M0 83q30-15 60 0t60 0 60 0 60 0v45H0Z" fill="#397baf"/>
+      <path d="M63 69 35 50v40Z" fill="#ffab79"/>
+      <ellipse cx="99" cy="69" rx="42" ry="24" fill="#ffcd5c"/>
+      <circle cx="122" cy="65" r="4" fill="#2d3448"/>
+      <path d="M164 95 145 83v24Z" fill="#ec9cce"/>
+      <ellipse cx="182" cy="95" rx="21" ry="13" fill="#f1b0d8"/>
+      <circle cx="193" cy="92" r="2" fill="#2d3448"/>
+      <g fill="none" stroke="#c8ffe8" stroke-width="2"><circle cx="164" cy="37" r="7"/><circle cx="183" cy="22" r="4"/></g>
+    </symbol>
+    <symbol id="hoop" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#afa7f5"/>
+      <path d="M0 102h240v26H0Z" fill="#f8b875"/><path d="M0 116h240m-180-14v26m120-26v26" stroke="#da834d" stroke-width="3"/>
+      <rect x="128" y="18" width="77" height="54" rx="8" fill="#f8e9ff" stroke="#464280" stroke-width="4"/>
+      <path d="m151 61 10 29h23l11-29m-40 12h36m-29-12 10 29 11-29" fill="none" stroke="#5463a7" stroke-width="2"/>
+      <ellipse cx="173" cy="60" rx="25" ry="6" fill="#fa8d53" stroke="#91374b" stroke-width="3"/>
+      <circle cx="73" cy="58" r="26" fill="#ff9554" stroke="#68374b" stroke-width="3"/>
+      <path d="M47 58h52M73 32v52m-12-49q18 22 0 46m24-46q-18 22 0 46" fill="none" stroke="#68374b" stroke-width="2"/>
+    </symbol>
+    <symbol id="target" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#cbb9fd"/>
+      <path d="M0 100Q98 62 240 95v33H0Z" fill="#7871c4"/>
+      <path d="M83 77v35m85-45v39" stroke="#473b85" stroke-width="8"/>
+      <circle cx="83" cy="59" r="35" fill="#fcaace"/><circle cx="83" cy="59" r="24" fill="#fff0aa"/><circle cx="83" cy="59" r="11" fill="#8356b1"/>
+      <circle cx="168" cy="51" r="27" fill="#a6ece0"/><circle cx="168" cy="51" r="17" fill="#3caaad"/><circle cx="168" cy="51" r="7" fill="#fff0aa"/>
+      <path d="m24 28 17 8m160 25 18-8" stroke="#fff7da" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="rocket" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#46379a"/>
+      <g fill="#ffe28a"><circle cx="37" cy="32" r="4"/><circle cx="213" cy="63" r="4"/><circle cx="65" cy="93" r="3"/><circle cx="185" cy="103" r="3"/></g>
+      <path d="m109 78-34 27 13-31Z" fill="#ffc86c"/>
+      <path d="m103 70 4-26 29 1 9 29-7 23-21-12Z" fill="#ff94be"/>
+      <path d="M100 63Q136 17 181 18Q183 65 128 83Z" fill="#a6f5e1" stroke="#26336e" stroke-width="4"/>
+      <circle cx="148" cy="47" r="12" fill="#608ee1" stroke="#26336e" stroke-width="3"/>
+      <path d="m26 66 17-8m5 20 21-9m-38 34 25-12" stroke="#8d84ec" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#54448c"/>
+      <circle cx="167" cy="42" r="27" fill="#ffe7a0"/><circle cx="179" cy="35" r="22" fill="#54448c"/>
+      <g fill="#ffe7a0"><circle cx="53" cy="28" r="4"/><circle cx="107" cy="42" r="3"/><circle cx="204" cy="73" r="3"/></g>
+      <path d="M0 111Q45 63 81 103Q134 70 190 105Q218 81 240 108v20H0Z" fill="#c08abb"/>
+      <path d="M73 108V60h35v48m-44 0v-5h53v5M79 60l12-19 12 19" fill="#fad1c4" stroke="#713e7e" stroke-width="4"/>
+    </symbol>
+    <symbol id="shape" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#a8ebdf"/>
+      <path d="M0 32h240M0 64h240M0 96h240M48 0v128m48-128v128m48-128v128m48-128v128" stroke="#d7fff1" stroke-width="2"/>
+      <rect x="34" y="47" width="53" height="53" rx="7" fill="#8069d2" transform="rotate(-12 60 74)"/>
+      <path d="m100 101 33-72 36 72Z" fill="#ffb65c"/>
+      <circle cx="183" cy="56" r="30" fill="#f48dbd"/>
+      <path d="M104 100h63l-32-67Z" fill="none" stroke="#6d5286" stroke-width="3"/>
+    </symbol>
+    <symbol id="treasure" viewBox="0 0 240 128">
+      <rect width="240" height="128" rx="18" fill="#98e4db"/>
+      <path d="M0 96Q53 78 92 93t74 0 74 0v35H0Z" fill="#f9d283"/>
+      <path d="M31 91q-1-35 32-52m0 0q-39-10-50 8m50-8q-4-23 22-27m-22 27q31-4 37 18" fill="none" stroke="#298579" stroke-width="7" stroke-linecap="round"/>
+      <path d="M103 72q0-24 25-24h33q25 0 25 24v32h-83Z" fill="#bd6847" stroke="#694152" stroke-width="4"/>
+      <path d="M103 73h83m-64-24v54m45-54v54" stroke="#ffcc6e" stroke-width="6"/>
+      <rect x="137" y="69" width="14" height="16" rx="3" fill="#fff4ad" stroke="#694152" stroke-width="2"/>
+      <path d="m206 33 4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#fff2a5"/>
+    </symbol>
+  </defs>
+</svg>

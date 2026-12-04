@@ -1,0 +1,178 @@
+﻿.arcade-page {
+    --arcade-ink: #412443;
+    --arcade-accent: #803b73;
+    --arcade-light: #fff0e1;
+    --arcade-highlight: #ffd28d;
+    --arcade-line: #deafc9;
+    color: var(--arcade-ink);
+    padding-block: 24px 86px;
+    font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+}
+.arcade-mathematics {
+    --arcade-ink: #252653;
+    --arcade-accent: #4c42aa;
+    --arcade-light: #edf1ff;
+    --arcade-highlight: #9eead9;
+    --arcade-line: #bbb8e9;
+}
+.arcade-page [hidden] { display: none !important; }
+.arcade-page h1, .arcade-page h2, .arcade-page h3 { line-height: 1.13; }
+.arcade-page a { text-underline-offset: 3px; }
+.arcade-page button, .arcade-page input { font: inherit; }
+.arcade-page :focus-visible { outline: 3px solid #a65c1a; outline-offset: 4px; }
+.arcade-page h2:focus, .arcade-page h3:focus { outline-offset: 5px; }
+.arcade-hero, .arcade-game-launch {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(135px, 1fr);
+    align-items: center;
+    gap: 18px;
+    border-radius: 24px;
+    background: var(--arcade-light);
+    border: 2px solid var(--arcade-line);
+    padding: clamp(18px, 4vw, 42px);
+    margin: 14px 0 22px;
+}
+.arcade-hero h1 { font-size: clamp(32px, 5vw, 64px); margin: 0 0 8px; letter-spacing: -.035em; }
+.arcade-hero p, .arcade-game-launch p { margin: 0 0 8px; max-width: 58ch; line-height: 1.5; }
+.arcade-art { display: block; width: 100%; height: auto; border-radius: 14px; }
+.arcade-level-nav, .arcade-step-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.arcade-level-nav a, .arcade-level-nav button, .arcade-step-actions a, .arcade-secondary, .arcade-primary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 13px;
+    border: 1px solid var(--arcade-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--arcade-accent);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.arcade-primary, .arcade-level-nav button[aria-current="step"] {
+    background: var(--arcade-accent);
+    color: #fff;
+    border-color: var(--arcade-accent);
+}
+.arcade-secondary[aria-pressed="true"], .arcade-answer-correct {
+    background: var(--arcade-highlight);
+    color: var(--arcade-ink);
+}
+.arcade-page button:disabled { opacity: .62; cursor: default; }
+.arcade-page button:active:not(:disabled) { transform: scale(.96); }
+.arcade-level { margin-top: 36px; }
+.arcade-level h2 { font-size: clamp(24px, 4vw, 38px); }
+.arcade-level h2, .arcade-topic-card h3 { scroll-margin: 110px; }
+.arcade-card-grid, .arcade-lab-parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+    gap: 14px;
+}
+.arcade-topic-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--arcade-line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 0 var(--arcade-light);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.arcade-topic-card .arcade-art { border-radius: 0; max-height: 150px; background: var(--arcade-light); }
+.arcade-topic-card > div { padding: 14px 16px; flex-grow: 1; display: flex; flex-direction: column; }
+.arcade-topic-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.arcade-topic-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.arcade-topic-card:focus-within { outline: 3px solid #a65c1a; outline-offset: 3px; }
+.arcade-topic-card p { margin: 0 0 14px; }
+.arcade-topic-card .arcade-card-status { margin: auto 0 0; color: var(--arcade-accent); font-weight: 700; }
+.arcade-progress {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--arcade-light);
+    font-weight: 700;
+}
+.arcade-progress progress { width: 100%; accent-color: var(--arcade-accent); }
+.arcade-step {
+    background: #fff;
+    border: 1px solid var(--arcade-line);
+    border-radius: 20px;
+    margin-top: 15px;
+    padding: clamp(14px, 4vw, 34px);
+    animation: arcade-enter .2s ease-out;
+}
+.arcade-step h2 { font-size: clamp(24px, 4vw, 40px); margin: 0 0 12px; }
+.arcade-step h3 { margin-block: 0 10px; }
+.arcade-step p { line-height: 1.55; overflow-wrap: anywhere; }
+.arcade-walkthrough article, .arcade-lab-output, .arcade-original-exercise {
+    border-radius: 12px;
+    background: var(--arcade-light);
+    padding: 14px;
+    margin: 12px 0;
+}
+.arcade-walkthrough article p, .arcade-lab-output p { max-width: 70ch; margin: 0 0 6px; }
+.arcade-lab-output:empty { display: none; }
+.arcade-lab-parts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); margin: 12px 0; }
+.arcade-lab-parts button { justify-content: center; text-align: center; min-height: 64px; }
+.arcade-fraction { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; max-width: 500px; }
+.arcade-fraction button { justify-content: center; min-height: 65px; font-size: 1.3rem; }
+.arcade-tiles { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.arcade-tiles span { display: grid; place-items: center; width: 32px; height: 32px; background: var(--arcade-highlight); border-radius: 6px; color: var(--arcade-accent); }
+.arcade-array { display: grid; grid-template-columns: repeat(var(--columns), 32px); }
+.arcade-original-exercise summary { cursor: pointer; }
+.arcade-game-launch { margin-top: 0; padding: clamp(12px, 2.5vw, 25px); }
+.arcade-game-launch .arcade-art { max-height: 130px; }
+.arcade-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 8px 10px; min-height: 42px; border-radius: 9px; background: var(--arcade-light); }
+.arcade-toggle input { width: 17px; height: 17px; accent-color: var(--arcade-accent); }
+.arcade-score { font-weight: 800; }
+.arcade-clock { font-variant-numeric: tabular-nums; font-weight: 700; }
+.arcade-arena { position: relative; width: 100%; height: clamp(230px, 45vw, 420px); background: #7361a5; border-radius: 14px; overflow: hidden; }
+.arcade-arena canvas, .arcade-game-choices { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.arcade-answer-target {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 24%;
+    max-width: 154px;
+    min-height: 44px;
+    padding: 5px 4px;
+    color: #242042;
+    background: #fff9e7;
+    border: 2px solid #352e72;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: clamp(.72rem, 2vw, 1rem);
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.arcade-arena-race .arcade-answer-target { width: 62%; max-width: 300px; }
+.arcade-answer-target[data-lined-up] { border-color: #8a4d12; box-shadow: 0 0 0 3px #ffd472; }
+.arcade-page .arcade-answer-target:active:not(:disabled) { transform: translate(-50%, -50%) scale(.96); }
+.arcade-clock:empty, .arcade-feedback:empty, .arcade-game-prompt:empty { display: none; }
+.arcade-finish { position: relative; overflow: hidden; isolation: isolate; background: var(--arcade-light); border-radius: 14px; padding: 18px; margin: 12px 0; }
+.arcade-confetti { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.arcade-confetti span { position: absolute; left: 50%; top: 50%; color: var(--tint); opacity: .45; transform: translate(var(--x), var(--y)); animation: arcade-star 1s ease-out both; }
+#topic-game { margin-bottom: 14px; }
+@keyframes arcade-star { from { opacity: .9; transform: translate(0) scale(.3); } to { opacity: .45; transform: translate(var(--x), var(--y)) rotate(125deg); } }
+@keyframes arcade-enter { from { opacity: .6; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (hover: hover) {
+    .arcade-topic-card:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--arcade-light); }
+    .arcade-secondary:hover:not(:disabled) { background: var(--arcade-light); }
+}
+@media (max-width: 520px) {
+    .arcade-hero, .arcade-game-launch { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .arcade-hero .arcade-art { max-height: 145px; }
+    .arcade-progress { grid-template-columns: auto 1fr; }
+    .arcade-progress span { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .arcade-page *, .arcade-page *::before, .arcade-page *::after { animation: none !important; transition: none !important; }
+}

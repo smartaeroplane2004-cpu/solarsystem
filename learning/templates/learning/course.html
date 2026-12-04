@@ -1,45 +1,40 @@
-{% extends 'learning/base.html' %}
+﻿{% extends 'learning/base.html' %}
+{% load static %}
 {% block title %}{{ course.name }} | Study Hub{% endblock %}
-{% block tutor_context %}{{ course.name|lower }}{% endblock %}
+{% block tutor_context %}{{ subject }}{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="{% static 'learning/arcade.css' %}">
+<script type="module" src="{% static 'learning/arcade-index.mjs' %}"></script>
+{% endblock %}
 {% block content %}
-<main class="page-shell course-page">
-    <header class="course-header">
-        <a href="{% url 'learning:home' %}#subjects-title">All subjects</a>
-        <h1>{{ course.name }}</h1>
-        <p>{{ course.intro }}</p>
+<main class="page-shell arcade-page arcade-{{ subject }}">
+    <a class="back-link" href="{% url 'learning:home' %}#subjects-title">← All subjects</a>
+    <header class="arcade-hero">
+        <div><h1>{{ course.name }}</h1><p>{{ course.intro }}</p></div>
+        {% if subject == 'english' %}
+            {% include 'learning/lesson_art.html' with art='book' only %}
+        {% else %}
+            {% include 'learning/lesson_art.html' with art='rocket' only %}
+        {% endif %}
     </header>
-    <nav class="course-outline" aria-label="Course outline">
-        <h2>Course outline</h2>
-        {% for level_id, level_name, lessons in course.levels %}
-            <div>
-                <h3><a href="#{{ level_id }}">{{ level_name }}</a></h3>
-                <ol>
-                    {% for title, paragraphs, exercise, answer in lessons %}
-                        <li><a href="#{{ level_id }}-{{ forloop.counter }}">{{ title }}</a></li>
-                    {% endfor %}
-                </ol>
-            </div>
-        {% endfor %}
+    <nav class="arcade-level-nav" aria-label="Course levels">
+        {% for level_id, level_name, lessons in levels %}<a href="#{{ level_id }}">{{ level_name }}</a>{% endfor %}
     </nav>
-    {% for level_id, level_name, lessons in course.levels %}
-        <section class="course-level" aria-labelledby="{{ level_id }}">
+    {% for level_id, level_name, lessons in levels %}
+        <section class="arcade-level" aria-labelledby="{{ level_id }}">
             <h2 id="{{ level_id }}">{{ level_name }}</h2>
-            {% for title, paragraphs, exercise, answer in lessons %}
-                <article class="course-lesson" aria-labelledby="{{ level_id }}-{{ forloop.counter }}">
-                    <h3 id="{{ level_id }}-{{ forloop.counter }}" data-tutor-lesson>{{ title }}</h3>
-                    {% for paragraph in paragraphs %}
-                        <p>{{ paragraph }}</p>
-                    {% endfor %}
-                    <div class="course-practice">
-                        <h4>Try it</h4>
-                        <p>{{ exercise }}</p>
-                        <details>
-                            <summary>Check your answer</summary>
-                            <p>{{ answer }}</p>
-                        </details>
-                    </div>
-                </article>
-            {% endfor %}
+            <div class="arcade-card-grid">
+                {% for lesson in lessons %}
+                    <article class="arcade-topic-card" data-arcade-topic="{{ subject }}:{{ lesson.id }}">
+                        {% include 'learning/lesson_art.html' with art=lesson.art only %}
+                        <div>
+                            <h3 id="{{ lesson.id }}" data-tutor-lesson><a href="{% url topic_route lesson.id %}">{{ lesson.title }}</a></h3>
+                            <p>{{ lesson.game_name }}</p>
+                            <p class="arcade-card-status" data-arcade-status>Ready to start</p>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
         </section>
     {% endfor %}
 </main>

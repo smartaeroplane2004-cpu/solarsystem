@@ -93,9 +93,5 @@ def home(request):
 def science(request):
 	return render(request, 'learning/science.html', {'space_photos': SPACE_PHOTOS})
 
-def course(request, curriculum):
-    return render(request, 'learning/course.html', {'course': curriculum})
-
-
 def solar_system(request):
     return redirect('/static/solar-system.html')

@@ -23,6 +23,12 @@ For Vercel, supply `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and a stable random 
 
 ## Space Missions and Mission Control AI
 
+The **English** and **Mathematics** course pages link to individual topic
+lessons. Read the short walkthrough, complete the hands-on activity and pass
+the checkpoint to unlock that topic’s arcade game. Tap or click a target, or
+press 1–3 while playing. The countdown and target motion are optional, and sound
+starts muted. Topic progress, stars and high scores are saved in this browser.
+
 Open **Space Missions** on the home page to start a mission. Finish the briefing,
 interact with the lab, and pass the field log to unlock the game. Get at least
 two of three rounds right to earn the badge. Players can turn off the countdown

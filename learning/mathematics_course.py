@@ -1,4 +1,4 @@
-﻿COURSE = {
+COURSE = {
     'name': 'Mathematics',
     'intro': 'Start with numbers and everyday calculations, then build towards algebra, geometry, trigonometry and advanced problem-solving.',
     'levels': [
@@ -23,6 +23,16 @@
                 'Angles on a straight line add to 180°, and angles around a point add to 360°. The interior angles of a flat triangle add to 180°. Volume measures three-dimensional space. A rectangular prism with sides 4 cm, 3 cm and 2 cm has volume 24 cm³.',
             ], 'Find the third angle of a triangle with angles 45° and 65°, and its area if its base is 8 cm and perpendicular height is 5 cm.',
              '70°, from 180 − 45 − 65. The area is 20 cm², from ½ × 8 × 5.'),
+            ('Addition and subtraction', [
+                'Addition combines quantities. Start at 4 and count forward three steps to find 4 + 3 = 7. Make ten to add larger numbers: 8 + 6 becomes 8 + 2 + 4 = 14.',
+                'Subtraction can mean taking away or finding a difference. For 12 − 9, count from 9 up to 12. Check with the inverse operation: 9 + 3 = 12.',
+            ], 'A team has 13 flags and gives away 5. How many flags are left?',
+             '8 flags. Check by adding 8 + 5 to get 13.'),
+            ('Multiplication and division', [
+                'Multiplication finds the total in equal groups. Three groups of four give 4 + 4 + 4 = 12. Draw three rows of four counters to see the array.',
+                'Division can share a total into equal groups or count how many groups fit. In 12 ÷ 3 = 4, sharing 12 counters into three groups gives four per group. Check using 3 × 4 = 12.',
+            ], 'Share 20 counters between five players. How many does each receive?',
+             '4 counters each because 5 × 4 = 20.'),
         ]),
         ('developing', 'Developing', [
             ('Algebraic expressions and equations', [

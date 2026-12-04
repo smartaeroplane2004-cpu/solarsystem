@@ -228,3 +228,34 @@ class MissionTests(TestCase):
             with patch('learning.chat.model_reply', side_effect=URLError('test timeout')):
                 response = self.client.post(path, data, content_type='application/json')
                 self.assertEqual(response.json()['mode'], 'practice')
+
+@override_settings(STORAGES={
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+})
+class ArcadeCourseTests(TestCase):
+    def test_all_course_topics_have_illustrated_lessons_and_valid_arcade_rounds(self):
+        from .arcade_data import ARCADES
+        from .chat import COURSES, tutor_context
+
+        for subject, curriculum in COURSES.items():
+            index = self.client.get(reverse(f'learning:{subject}'))
+            expected_ids = set()
+            for level, _, lessons in curriculum['levels']:
+                for number, (title, *_) in enumerate(lessons, 1):
+                    topic_id = f'{level}-{number}'
+                    expected_ids.add(topic_id)
+                    with self.subTest(subject=subject, topic=topic_id):
+                        url = reverse(f'learning:{subject}_topic', args=[topic_id])
+                        self.assertContains(index, url)
+                        self.assertContains(index, f'id="{topic_id}"')
+                        lesson = self.client.get(url)
+                        self.assertContains(lesson, title)
+                        self.assertContains(lesson, 'lesson-art.svg#')
+                        self.assertEqual(tutor_context(f'{subject}:{topic_id}')['label'], title)
+                        activity = lesson.context['lesson']['activity']
+                        self.assertEqual(len(activity['rounds']), 3)
+                        for question in (activity['check'], *activity['rounds']):
+                            self.assertEqual(len(set(question[1:4])), 3)
+            self.assertEqual(expected_ids, set(ARCADES[subject]))
+            self.assertEqual(self.client.get(reverse(f'learning:{subject}_topic', args=['missing'])).status_code, 404)

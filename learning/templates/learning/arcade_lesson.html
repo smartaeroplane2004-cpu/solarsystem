@@ -1,0 +1,72 @@
+﻿{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}{{ lesson.title }} | {{ course.name }}{% endblock %}
+{% block tutor_context %}{{ subject }}:{{ lesson.id }}{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="{% static 'learning/arcade.css' %}">
+<script type="module" src="{% static 'learning/arcade-lesson.mjs' %}"></script>
+{% endblock %}
+{% block content %}
+<main class="page-shell arcade-page arcade-{{ subject }}">
+    <a class="back-link" href="{% url subject_route %}#{{ lesson.id }}">← {{ course.name }} courses</a>
+    <header class="arcade-hero">
+        <div><p>{{ course.name }} · {{ lesson.level }}</p><h1>{{ lesson.title }}</h1></div>
+        {% include 'learning/lesson_art.html' with art=lesson.art only %}
+    </header>
+    <div class="arcade-lesson-controls" hidden>
+        <label class="arcade-progress">Lesson progress <progress max="3" value="0"></progress><span aria-live="polite"></span></label>
+        <nav class="arcade-level-nav" aria-label="Lesson steps">
+            <button type="button" data-lesson-step="0">Explore</button>
+            <button type="button" data-lesson-step="1" disabled>Try it</button>
+            <button type="button" data-lesson-step="2" disabled>Quick check</button>
+            <button type="button" data-lesson-step="3" disabled>Arcade</button>
+        </nav>
+    </div>
+    <section class="arcade-step" data-arcade-step aria-labelledby="explore-title">
+        <h2 id="explore-title" tabindex="-1">Explore</h2>
+        <div class="arcade-walkthrough">
+            {% for paragraph in lesson.paragraphs %}<article data-walk-page><h3>Idea {{ forloop.counter }}</h3><p>{{ paragraph }}</p></article>{% endfor %}
+        </div>
+        <div class="arcade-step-actions" id="walk-controls" hidden>
+            <button type="button" class="arcade-secondary" id="walk-back">Previous idea</button>
+            <button type="button" class="arcade-primary" id="walk-next">Next idea</button>
+            <span id="walk-status" aria-live="polite"></span>
+        </div>
+    </section>
+    <section class="arcade-step" data-arcade-step aria-labelledby="hands-on-title" hidden>
+        <h2 id="hands-on-title" tabindex="-1">{{ lesson.activity.lab.0 }}</h2>
+        <div id="topic-lab"></div>
+        <button type="button" class="arcade-primary" id="lab-continue" disabled>Continue to quick check</button>
+    </section>
+    <section class="arcade-step" data-arcade-step aria-labelledby="quick-check-title" hidden>
+        <h2 id="quick-check-title" tabindex="-1">Quick check</h2>
+        <div id="topic-check"></div>
+        <details class="arcade-original-exercise">
+            <summary>Try an extra practice question</summary>
+            <p>{{ lesson.exercise }}</p>
+            <details><summary>Check your reasoning</summary><p>{{ lesson.answer }}</p></details>
+        </details>
+        <button type="button" class="arcade-primary" id="unlock-game" disabled>Unlock {{ lesson.game_name }}</button>
+    </section>
+    <section class="arcade-step" data-arcade-step aria-labelledby="topic-game-title" hidden>
+        <header class="arcade-game-launch">
+            <div>
+                <h2 id="topic-game-title" tabindex="-1">{{ lesson.game_name }}</h2>
+                <p>{{ lesson.activity.instruction }} Tap an answer or press 1, 2 or 3.</p>
+            </div>
+            {% include 'learning/lesson_art.html' with art=lesson.game_art only %}
+        </header>
+        <div id="topic-game"></div>
+        <nav class="arcade-step-actions" aria-label="Continue learning">
+            {% if next_lesson %}<a href="{% url topic_route next_lesson.id %}">Next lesson · {{ next_lesson.title }} →</a>{% endif %}
+            <a href="{% url subject_route %}">All {{ course.name }} courses</a>
+        </nav>
+    </section>
+    <noscript>
+        <h2>Practice</h2><p>{{ lesson.exercise }}</p>
+        <details><summary>Check your reasoning</summary><p>{{ lesson.answer }}</p></details>
+        <p>Turn on JavaScript to use the interactive practice and arcade.</p>
+    </noscript>
+</main>
+{{ lesson.activity|json_script:"arcade-config" }}
+{% endblock %}
