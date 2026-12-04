@@ -2,7 +2,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 from django.views.generic import TemplateView
 
-from . import chat, courses, missions, timetable, views
+from . import chat, courses, missions, notices, timetable, views
 from .english_course import COURSE as ENGLISH_COURSE
 from .mathematics_course import COURSE as MATHEMATICS_COURSE
 
@@ -23,6 +23,9 @@ urlpatterns = [
     path('daily-timetable/', timetable.daily_timetable, name='timetable'),
     path('daily-timetable/tasks/<int:task_id>/edit/', timetable.daily_timetable, name='edit_task'),
     path('daily-timetable/tasks/<int:task_id>/change/', timetable.change_task, name='change_task'),
+    path('notice-board/', notices.board, name='notices'),
+    path('notice-board/<int:notice_id>/edit/', notices.board, name='edit_notice'),
+    path('notice-board/<int:notice_id>/change/', notices.change_notice, name='change_notice'),
     path('django/', TemplateView.as_view(template_name='learning/django.html'), name='django'),
     path('solar-system/', views.solar_system, name='solar_system'),
 ]

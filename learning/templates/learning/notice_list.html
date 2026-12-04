@@ -1,0 +1,26 @@
+﻿<ul class="timetable-tasks notice-list">
+    {% for notice in notices %}
+        <li>
+            <div class="notice-date">
+                <time datetime="{{ notice.day|date:'Y-m-d' }}">{{ notice.day|date:'j M Y' }}</time>
+                {% if notice.start_time %}<span>{{ notice.start_time|time:'H:i' }}</span>{% endif %}
+            </div>
+            <div class="timetable-task-copy">
+                <p class="notice-category">{{ notice.get_category_display }}</p>
+                <h3>{{ notice.title }}</h3>
+                {% if notice.completed %}<p class="timetable-status">Completed</p>{% endif %}
+                {% if notice.location %}<p><strong>Location</strong> {{ notice.location }}</p>{% endif %}
+                {% if notice.notes %}<p class="timetable-notes">{{ notice.notes }}</p>{% endif %}
+                <div class="timetable-actions">
+                    <a href="{% url 'learning:edit_notice' notice.pk %}#notice-form">Edit<span class="visually-hidden"> {{ notice.title }}</span></a>
+                    <form method="post" action="{% url 'learning:change_notice' notice.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="{% if notice.completed %}reopen{% else %}complete{% endif %}">{% if notice.completed %}Reopen{% else %}Mark complete{% endif %}<span class="visually-hidden"> {{ notice.title }}</span></button>
+                    </form>
+                </div>
+            </div>
+        </li>
+    {% empty %}
+        <li class="notice-empty">{{ empty_message }}</li>
+    {% endfor %}
+</ul>

@@ -8,6 +8,7 @@
         <div>
             <h1>Daily Timetable</h1>
             <p>Plan your study sessions, keep track of assignments and make room for breaks.</p>
+            <a class="planner-hero-link" href="{% url 'learning:notices' %}">Open Notice Board →</a>
         </div>
         <img src="{% static 'assets/earth-night.jpg' %}" alt="" fetchpriority="high">
     </header>
@@ -37,13 +38,15 @@
                             <span class="timetable-time">{{ task.start_time|time:'H:i'|default:'Any time' }}</span>
                             <div class="timetable-task-copy">
                                 <h3>{{ task.title }}</h3>
-                                {% if task.completed %}<p class="timetable-status">Completed</p>{% endif %}
+                                {% if task.complete_for_day %}<p class="timetable-status">Completed</p>{% endif %}
+                                {% if task.repeat != 'once' %}<p class="timetable-status">↻ {{ task.get_repeat_display }}{% if task.repeat_until %} through {{ task.repeat_until|date:'j M Y' }}{% endif %}</p>{% endif %}
                                 {% if task.notes %}<p class="timetable-notes">{{ task.notes }}</p>{% endif %}
                                 <div class="timetable-actions">
-                                    <a href="{% url 'learning:edit_task' task.pk %}#task-form">Edit<span class="visually-hidden"> {{ task.title }}</span></a>
+                                    <a href="{% url 'learning:edit_task' task.pk %}?day={{ day|date:'Y-m-d' }}#task-form">{% if task.repeat == 'once' %}Edit{% else %}Edit series{% endif %}<span class="visually-hidden"> {{ task.title }}</span></a>
                                     <form method="post" action="{% url 'learning:change_task' task.pk %}">
                                         {% csrf_token %}
-                                        <button type="submit" name="action" value="toggle">{% if task.completed %}Reopen{% else %}Mark complete{% endif %}<span class="visually-hidden"> {{ task.title }}</span></button>
+                                        <input type="hidden" name="day" value="{{ day|date:'Y-m-d' }}">
+                                        <button type="submit" name="action" value="{% if task.complete_for_day %}reopen{% else %}complete{% endif %}">{% if task.complete_for_day %}Reopen{% else %}Mark complete{% endif %}<span class="visually-hidden"> {{ task.title }}</span></button>
                                     </form>
                                 </div>
                             </div>
@@ -55,7 +58,10 @@
             {% endif %}
         </section>
         <section class="timetable-panel" id="task-form" aria-labelledby="task-title">
-            <h2 id="task-title">{% if selected_task %}Edit task{% else %}Add a task{% endif %}</h2>
+            <h2 id="task-title">{% if selected_task %}{% if selected_task.repeat == 'once' %}Edit task{% else %}Edit repeating task{% endif %}{% else %}Add a task{% endif %}</h2>
+            {% if selected_task and selected_task.repeat != 'once' %}
+                <p>Changes apply to the whole series. Set an end date to stop future repeats.</p>
+            {% endif %}
             <form class="timetable-form" method="post">
                 {% csrf_token %}
                 {{ form.as_div }}
@@ -66,7 +72,8 @@
                     <a href="{{ timetable_url }}?day={{ day|date:'Y-m-d' }}">Cancel</a>
                     <form method="post" action="{% url 'learning:change_task' selected_task.pk %}">
                         {% csrf_token %}
-                        <button type="submit" name="action" value="delete">Delete task</button>
+                        <input type="hidden" name="day" value="{{ day|date:'Y-m-d' }}">
+                        <button type="submit" name="action" value="delete">{% if selected_task.repeat == 'once' %}Delete task{% else %}Delete series{% endif %}</button>
                     </form>
                 </div>
             {% endif %}

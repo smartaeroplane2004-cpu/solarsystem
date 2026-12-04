@@ -24,6 +24,7 @@ TOPICS = {
     'science': ('Solar System science', 'The planets differ in size, orbit, gravity and atmosphere. Compare one property at a time.'),
     'django': ('Django request flow', 'Trace the request from the URL dispatcher to the view and then to the response.'),
     'timetable': ('Daily Timetable', 'Start with one task you can finish in a short study session. What date and time work for you?'),
+    'notices': ('Notice Board', 'Put tests, appointments and deadlines on the board. Which upcoming date needs preparation?'),
 }
 PLANET_BACKGROUND = {
     'Mercury': 'Mercury is a small rocky planet with a very thin exosphere and large temperature swings.',

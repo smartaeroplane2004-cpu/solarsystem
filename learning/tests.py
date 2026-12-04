@@ -2,7 +2,7 @@ from django.contrib.auth import SESSION_KEY, get_user_model
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
-from .models import TimetableTask
+from .models import Notice, TaskCompletion, TimetableTask
 
 
 @override_settings(STORAGES={
@@ -259,3 +259,70 @@ class ArcadeCourseTests(TestCase):
                             self.assertEqual(len(set(question[1:4])), 3)
             self.assertEqual(expected_ids, set(ARCADES[subject]))
             self.assertEqual(self.client.get(reverse(f'learning:{subject}_topic', args=['missing'])).status_code, 404)
+
+@override_settings(STORAGES={
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+})
+class PlannerTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(username='planner')
+        self.client.force_login(self.user)
+        self.timetable = reverse('learning:timetable')
+        self.board = reverse('learning:notices')
+
+    def test_recurring_task_tracks_completion_per_date(self):
+        self.client.post(self.timetable, {
+            'title': 'Practise reading', 'day': '2026-12-04', 'repeat': 'daily', 'repeat_until': '2026-12-06',
+        })
+        task = TimetableTask.objects.get(owner=self.user)
+        change = reverse('learning:change_task', args=[task.pk])
+        for _ in range(2):
+            self.client.post(change, {'day': '2026-12-05', 'action': 'complete'})
+        self.assertEqual(TaskCompletion.objects.filter(task=task).count(), 1)
+        self.assertContains(self.client.get(f'{self.timetable}?day=2026-12-05'), '1 of 1 complete')
+        self.assertContains(self.client.get(f'{self.timetable}?day=2026-12-06'), '0 of 1 complete')
+        self.assertNotContains(self.client.get(f'{self.timetable}?day=2026-12-07'), 'Practise reading')
+        self.assertEqual(self.client.post(change, {'day': '2026-12-07', 'action': 'complete'}).status_code, 404)
+        self.client.post(change, {'day': '2026-12-05', 'action': 'reopen'})
+        self.assertFalse(TaskCompletion.objects.filter(task=task).exists())
+
+    def test_weekday_and_weekly_repeats_and_end_date_validation(self):
+        for title, repeat in [('Piano practice', 'weekdays'), ('Library club', 'weekly')]:
+            self.client.post(self.timetable, {'title': title, 'day': '2026-12-04', 'repeat': repeat})
+        saturday = self.client.get(f'{self.timetable}?day=2026-12-05')
+        monday = self.client.get(f'{self.timetable}?day=2026-12-07')
+        next_friday = self.client.get(f'{self.timetable}?day=2026-12-11')
+        self.assertNotContains(saturday, 'Piano practice')
+        self.assertContains(monday, 'Piano practice')
+        self.assertNotContains(monday, 'Library club')
+        self.assertContains(next_friday, 'Library club')
+        response = self.client.post(self.timetable, {
+            'title': 'Invalid date range', 'day': '2026-12-04', 'repeat': 'daily', 'repeat_until': '2026-12-03',
+        })
+        self.assertFormError(response.context['form'], 'repeat_until', 'Choose a date on or after the start date.')
+        self.assertEqual(TimetableTask.objects.count(), 2)
+
+    def test_notice_workflow_and_account_isolation(self):
+        self.assertEqual(Client().get(self.board).status_code, 302)
+        self.client.post(self.board, {
+            'title': 'Science competition', 'category': 'competition', 'day': '2099-01-20',
+            'start_time': '10:30', 'location': 'Main hall', 'notes': 'Bring a model',
+        })
+        notice = Notice.objects.get(owner=self.user)
+        edit = reverse('learning:edit_notice', args=[notice.pk])
+        change = reverse('learning:change_notice', args=[notice.pk])
+        self.assertContains(self.client.get(self.board), 'Main hall')
+        self.assertNotContains(self.client.get(f'{self.board}?category=test'), 'Science competition')
+        self.client.post(edit, {'title': 'Astronomy competition', 'category': 'competition', 'day': '2099-01-21'})
+        self.client.post(change, {'action': 'complete'})
+        self.assertEqual([item.title for item in self.client.get(self.board).context['history']], ['Astronomy competition'])
+        self.client.post(change, {'action': 'reopen'})
+        self.assertEqual([item.title for item in self.client.get(self.board).context['upcoming']], ['Astronomy competition'])
+        self.client.force_login(get_user_model().objects.create_user(username='another-planner'))
+        self.assertNotContains(self.client.get(self.board), 'Astronomy competition')
+        self.assertEqual(self.client.get(edit).status_code, 404)
+        self.assertEqual(self.client.post(change, {'action': 'delete'}).status_code, 404)
+        self.client.force_login(self.user)
+        self.client.post(change, {'action': 'delete'})
+        self.assertFalse(Notice.objects.exists())

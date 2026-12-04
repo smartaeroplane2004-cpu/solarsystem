@@ -1,0 +1,55 @@
+﻿{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}Notice Board | Study Hub{% endblock %}
+{% block tutor_context %}notices{% endblock %}
+{% block content %}
+<main class="page-shell timetable-page notice-page">
+    <header class="timetable-hero">
+        <div>
+            <h1>Notice Board</h1>
+            <p>Keep tests, competitions, appointments and deadlines in one place.</p>
+            <a class="planner-hero-link" href="{% url 'learning:timetable' %}">Open Daily Timetable →</a>
+        </div>
+        <img src="{% static 'assets/milky-way.jpg' %}" alt="" fetchpriority="high">
+    </header>
+    <div class="timetable-layout">
+        <div class="timetable-panel">
+            <form class="timetable-date" method="get" action="{% url 'learning:notices' %}">
+                <label for="notice-category">Filter by category</label>
+                <select id="notice-category" name="category">
+                    <option value="">All categories</option>
+                    {% for value, label in categories %}
+                        <option value="{{ value }}"{% if category == value %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Apply</button>
+            </form>
+            <section aria-labelledby="upcoming-title">
+                <h2 id="upcoming-title">Upcoming</h2>
+                {% include 'learning/notice_list.html' with notices=upcoming empty_message='No upcoming notices in this view.' %}
+            </section>
+            <section class="notice-history" aria-labelledby="history-title">
+                <h2 id="history-title">Past and completed</h2>
+                {% include 'learning/notice_list.html' with notices=history empty_message='Past and completed notices will appear here.' %}
+            </section>
+        </div>
+        <section class="timetable-panel" id="notice-form" aria-labelledby="notice-form-title">
+            <h2 id="notice-form-title">{% if selected %}Edit notice{% else %}Add a notice{% endif %}</h2>
+            <form class="timetable-form" method="post">
+                {% csrf_token %}
+                {{ form.as_div }}
+                <button class="timetable-submit" type="submit">{% if selected %}Save changes{% else %}Add notice{% endif %}</button>
+            </form>
+            {% if selected %}
+                <div class="timetable-actions timetable-edit-actions">
+                    <a href="{% url 'learning:notices' %}">Cancel</a>
+                    <form method="post" action="{% url 'learning:change_notice' selected.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="delete">Delete notice</button>
+                    </form>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}
