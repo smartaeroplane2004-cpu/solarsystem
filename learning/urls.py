@@ -27,6 +27,7 @@ urlpatterns = [
     path('notice-board/<int:notice_id>/edit/', notices.board, name='edit_notice'),
     path('notice-board/<int:notice_id>/change/', notices.change_notice, name='change_notice'),
     path('calendar/', calendar_export.connect_calendar, name='calendar_connect'),
+    path('public-calendar/', TemplateView.as_view(template_name='learning/public_calendar.html'), name='public_calendar'),
     path('calendar/download.ics', calendar_export.download_calendar, name='calendar_download'),
     path('calendar/feed/<int:user_id>/<slug:key>/planner.ics', calendar_export.calendar_feed, name='calendar_feed'),
     path('django/', TemplateView.as_view(template_name='learning/django.html'), name='django'),

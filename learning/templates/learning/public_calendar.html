@@ -1,0 +1,58 @@
+﻿{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}Public Calendar | Study Hub{% endblock %}
+{% block scripts %}<script src="{% static 'learning/public-calendar.js' %}" defer></script>{% endblock %}
+{% block content %}
+<main class="page-shell timetable-page public-calendar">
+    <header class="timetable-hero">
+        <div>
+            <h1>Public Calendar</h1>
+            <p>Pick a Google calendar to view and make your own plans. You can start without a Study Hub account.</p>
+            <a class="planner-hero-link" href="{% url 'learning:calendar_connect' %}">Connect your signed-in planner →</a>
+        </div>
+        <img src="{% static 'assets/earth-night.jpg' %}" alt="">
+    </header>
+    <div class="timetable-layout public-calendar-layout">
+        <section class="timetable-panel" aria-labelledby="public-google-title">
+            <h2 id="public-google-title">Google Calendar</h2>
+            <form id="public-calendar-settings" class="timetable-form" hidden>
+                <div>
+                    <label for="calendar-source">Show a calendar</label>
+                    <select id="calendar-source">
+                        <option value="holidays">Australian holidays</option>
+                        <option value="custom">Another public Google calendar</option>
+                    </select>
+                </div>
+                <div id="custom-calendar-field" hidden>
+                    <label for="custom-calendar">Public Google embed link or calendar ID</label>
+                    <input id="custom-calendar" type="text" maxlength="2000" spellcheck="false">
+                    <p class="helptext">In Google Calendar, look under Settings → Integrate calendar.</p>
+                </div>
+                <div>
+                    <label for="public-calendar-view">View</label>
+                    <select id="public-calendar-view"><option value="AGENDA">List</option><option value="MONTH">Month</option><option value="WEEK">Week</option></select>
+                </div>
+                <button class="timetable-submit" type="submit">Show calendar</button>
+                <p id="public-calendar-status" role="status"></p>
+            </form>
+            <iframe id="public-google-frame" title="Public Google Calendar" referrerpolicy="no-referrer" loading="lazy"
+                src="https://calendar.google.com/calendar/embed?src=en.australian%23holiday%40group.v.calendar.google.com&amp;mode=AGENDA&amp;showPrint=0&amp;showTabs=0&amp;showTz=0"></iframe>
+            <p><a id="public-google-open" href="https://calendar.google.com/calendar/embed?src=en.australian%23holiday%40group.v.calendar.google.com&amp;mode=AGENDA" target="_blank" rel="noopener noreferrer">Open calendar in a new tab ↗</a></p>
+        </section>
+        <section class="timetable-panel" aria-labelledby="my-plans-title">
+            <h2 id="my-plans-title">My plans</h2>
+            <p>Plans stay in this browser. Choose <strong>Add to Google Calendar</strong> to save a plan in your Google account.</p>
+            <noscript><p>Turn on JavaScript to save your own plans.</p></noscript>
+            <form id="guest-plan-form" class="timetable-form" hidden>
+                <div><label for="guest-plan-title">What are you planning?</label><input id="guest-plan-title" name="title" maxlength="100" required></div>
+                <div><label for="guest-plan-date">Date</label><input id="guest-plan-date" name="day" type="date" min="1900-01-01" max="9998-12-31" required></div>
+                <div><label for="guest-plan-time">Time (optional)</label><input id="guest-plan-time" name="time" type="time"></div>
+                <button class="timetable-submit" type="submit">Add plan</button>
+                <button id="guest-plan-cancel" class="calendar-secondary" type="button" hidden>Cancel edit</button>
+                <p id="guest-plan-status" role="status"></p>
+            </form>
+            <ul class="timetable-tasks" id="guest-plans"></ul>
+        </section>
+    </div>
+</main>
+{% endblock %}

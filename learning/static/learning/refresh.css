@@ -280,3 +280,14 @@ a.subject-row:hover { padding: 23px; background: #e0ecc9; transform: translateY(
 .calendar-steps details, .calendar-note { margin-top: 8px; }
 .calendar-note { font-size: .88rem; margin-bottom: 0; }
 .calendar-steps label { display: block; margin-top: 8px; }
+
+.public-calendar-layout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.public-calendar iframe { display: block; width: 100%; height: 510px; border: 1px solid var(--line); border-radius: 12px; }
+.public-calendar .timetable-tasks li { grid-template-columns: 90px minmax(0, 1fr); }
+.public-calendar .timetable-tasks li.notice-empty { display: block; }
+.public-calendar .timetable-tasks time { color: var(--muted); font-size: .85rem; }
+.calendar-secondary { font: inherit; padding: 8px; color: var(--green); background: white; border: 1px solid var(--line); border-radius: 8px; }
+.public-calendar [role="status"]:empty { display: none; }
+@media (max-width: 850px) {
+    .public-calendar-layout { grid-template-columns: minmax(0, 1fr); }
+}

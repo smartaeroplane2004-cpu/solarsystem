@@ -31,6 +31,7 @@
             <p>Paste your private link into your app’s calendar subscription option. You can also <a href="{% url 'learning:calendar_download' %}">download an .ics file</a> for a one-time copy.</p>
         </details>
         <nav class="timetable-actions timetable-edit-actions" aria-label="Back to planner">
+            <a href="{% url 'learning:public_calendar' %}">Public Calendar</a>
             <a href="{% url 'learning:timetable' %}">Daily Timetable</a>
             <a href="{% url 'learning:notices' %}">Notice Board</a>
         </nav>
