@@ -124,3 +124,41 @@ Edit `solar-atlas/dist/solar-system.html`, `app.js`, or the CSS files and refres
 Features: all eight planets, rotating textured close-ups, planet facts, previous/next navigation, an animated orbital overview, a navigation map, pause controls, ambient music and volume control, and responsive layouts.
 
 Textures: Solar System Scope, licensed under CC BY 4.0; attribution links are included in the app footer.
+
+## Test the private Schedule locally
+
+Run these commands in PowerShell from the repository root. The local settings
+use the checkout's SQLite database, including when an existing `.env.local`
+points at Neon.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate --settings=config.local_settings
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001 --settings=config.local_settings
+```
+
+Open `http://127.0.0.1:8001/accounts/signup/`, create a local test account, sign
+in and open **Schedule**. Sample items are shown until your Google account is
+connected. A second account in a private browser window will have its own
+Schedule and connection.
+
+For a live local test, enable Google Calendar API and Google Classroom API in
+your Google Cloud project. Create a **Web application** OAuth client with
+`http://127.0.0.1:8001/schedule/google/callback/` as an authorised redirect
+URI. If your OAuth consent screen is in testing, add the Google account you
+will use as a test user. To verify assignment deadlines, use a student
+account enrolled in an active Classroom course with a published assignment
+due within the next 30 days. See [Google's OAuth setup guide](https://developers.google.com/identity/protocols/oauth2/web-server).
+
+Set `GOOGLE_SCHEDULE_CLIENT_ID`, `GOOGLE_SCHEDULE_CLIENT_SECRET`,
+`GOOGLE_SCHEDULE_REDIRECT_URI`, and `GOOGLE_SCHEDULE_TOKEN_KEY` in the ignored
+`.env.local` file. Use the exact redirect URI above. Generate a token key with
+`..venvScriptspython.exe -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
+Restart Django, click **Connect Google**, then approve the read-only permissions.
+Check for events from your primary Google calendar and deadlines from your
+active student courses. Click **Disconnect Google** to remove the connection.
+Google tokens are encrypted in the current Django session. You reconnect
+after signing out or moving to another browser.
+
+Run the mocked OAuth and isolation tests with
+`..venvScriptspython.exe manage.py test --settings=config.test_settings`.

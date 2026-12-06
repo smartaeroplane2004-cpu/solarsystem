@@ -365,3 +365,95 @@ class CalendarExportTests(TestCase):
         owner.set_password('a-new-secret-password')
         owner.save(update_fields=['password'])
         self.assertEqual(self.client.get(feed).status_code, 404)
+
+@override_settings(STORAGES={
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+})
+class ScheduleTests(TestCase):
+    def test_signed_in_sample_without_google_configuration(self):
+        from unittest.mock import patch
+
+        url = reverse('learning:schedule')
+        self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(get_user_model().objects.create_user(username='sample-reader'))
+        with patch('learning.schedule.configuration', return_value=None):
+            response = self.client.get(url)
+        self.assertContains(response, 'Sample schedule')
+        self.assertContains(response, 'Moon phases worksheet')
+        self.assertIn('no-store', response['Cache-Control'])
+
+    def test_oauth_state_encrypted_session_data_and_account_isolation(self):
+        from urllib.parse import parse_qs, urlsplit
+        from unittest.mock import patch
+
+        from cryptography.fernet import Fernet
+        from django.utils import timezone
+        from . import schedule as integration
+        from .google_schedule import SCOPES
+
+        first_user = get_user_model().objects.create_user(username='schedule-one')
+        second_user = get_user_model().objects.create_user(username='schedule-two')
+        second_browser = Client()
+        self.client.force_login(first_user)
+        second_browser.force_login(second_user)
+        config = integration.GoogleConfig('client-id', 'client-secret', 'http://127.0.0.1/schedule/google/callback/',
+                                          Fernet(Fernet.generate_key()))
+        url = reverse('learning:schedule')
+        callback = reverse('learning:schedule_callback')
+        connect = reverse('learning:schedule_connect')
+
+        with patch.object(integration, 'configuration', return_value=config), \
+                patch.object(integration, 'token_request', return_value=('private-access', 3600, 'private-refresh')) as exchange:
+            auth = self.client.post(connect)
+            params = parse_qs(urlsplit(auth.url).query)
+            self.assertEqual(set(params['scope'][0].split()), set(SCOPES))
+            self.assertEqual(params['code_challenge_method'], ['S256'])
+            query = {'state': params['state'][0], 'code': 'one-use'}
+            second_browser.get(callback, query)
+            exchange.assert_not_called()
+            self.client.get(callback, query)
+            exchange.assert_called_once()
+            self.client.get(callback, query)
+            exchange.assert_called_once()
+            encrypted = self.client.session[integration.CONNECTION]
+            self.assertNotIn('private-access', encrypted)
+            self.assertNotIn('private-refresh', encrypted)
+            self.assertNotIn(integration.CONNECTION, second_browser.session)
+
+            item = {'title': 'First account private event', 'kind': 'Calendar event', 'when': timezone.now()}
+            deadline = {'title': 'First account deadline', 'kind': 'Classroom deadline', 'when': timezone.now()}
+            with patch.object(integration, 'calendar_events', return_value=[item]) as calendar, \
+                    patch.object(integration, 'classroom_deadlines', return_value=[deadline]):
+                private_page = self.client.get(url)
+                self.assertContains(private_page, item['title'])
+                self.assertContains(private_page, deadline['title'])
+                self.assertNotContains(private_page, 'private-access')
+                self.assertNotContains(second_browser.get(url), item['title'])
+                calendar.assert_called_once()
+                self.assertEqual(calendar.call_args.args[0], 'private-access')
+
+            with patch.object(integration, 'google_json') as revoke:
+                self.client.post(reverse('learning:schedule_disconnect'))
+            revoke.assert_called_once_with(integration.REVOKE_URL, form={'token': 'private-refresh'})
+            self.assertNotIn(integration.CONNECTION, self.client.session)
+
+    def test_classroom_uses_student_courses_pagination_and_utc_deadlines(self):
+        from datetime import datetime, timedelta, timezone
+        from unittest.mock import patch
+
+        from .google_schedule import classroom_deadlines
+
+        now = datetime(2026, 12, 6, 9, tzinfo=timezone.utc)
+        pages = [
+            {'courses': [{'id': '101', 'name': 'Science'}]},
+            {'courseWork': [{'title': 'No deadline'}], 'nextPageToken': 'second'},
+            {'courseWork': [{'title': 'Planet report', 'dueDate': {'year': 2026, 'month': 12, 'day': 7},
+                             'dueTime': {'hours': 3}}]},
+        ]
+        with patch('learning.google_schedule.google_json', side_effect=pages) as fetch:
+            items = list(classroom_deadlines('token', now, now + timedelta(days=30)))
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['when'], datetime(2026, 12, 7, 3, tzinfo=timezone.utc))
+        self.assertIn('studentId=me', fetch.call_args_list[0].args[0])
+        self.assertIn('pageToken=second', fetch.call_args.args[0])

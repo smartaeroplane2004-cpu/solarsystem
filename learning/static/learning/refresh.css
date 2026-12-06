@@ -291,3 +291,6 @@ a.subject-row:hover { padding: 23px; background: #e0ecc9; transform: translateY(
 @media (max-width: 850px) {
     .public-calendar-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.schedule-items li { grid-template-columns: minmax(88px, 140px) minmax(0, 1fr); }
+.schedule-items .notice-empty { display: block; }

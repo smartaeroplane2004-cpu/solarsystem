@@ -2,7 +2,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 from django.views.generic import TemplateView
 
-from . import calendar_export, chat, courses, missions, notices, timetable, views
+from . import calendar_export, chat, courses, missions, notices, schedule, timetable, views
 from .english_course import COURSE as ENGLISH_COURSE
 from .mathematics_course import COURSE as MATHEMATICS_COURSE
 
@@ -30,6 +30,10 @@ urlpatterns = [
     path('public-calendar/', TemplateView.as_view(template_name='learning/public_calendar.html'), name='public_calendar'),
     path('calendar/download.ics', calendar_export.download_calendar, name='calendar_download'),
     path('calendar/feed/<int:user_id>/<slug:key>/planner.ics', calendar_export.calendar_feed, name='calendar_feed'),
+    path('schedule/', schedule.schedule, name='schedule'),
+    path('schedule/google/connect/', schedule.connect, name='schedule_connect'),
+    path('schedule/google/callback/', schedule.callback, name='schedule_callback'),
+    path('schedule/google/disconnect/', schedule.disconnect, name='schedule_disconnect'),
     path('django/', TemplateView.as_view(template_name='learning/django.html'), name='django'),
     path('solar-system/', views.solar_system, name='solar_system'),
 ]

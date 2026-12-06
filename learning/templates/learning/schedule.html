@@ -1,0 +1,57 @@
+﻿{% extends 'learning/base.html' %}
+{% load static tz %}
+{% block title %}Schedule | Study Hub{% endblock %}
+{% block scripts %}<script src="{% static 'learning/schedule-time.js' %}" defer></script>{% endblock %}
+{% block content %}
+<main class="page-shell timetable-page">
+    <header class="timetable-hero">
+        <div>
+            <h1>Schedule</h1>
+            <p>See your Google Calendar events and Google Classroom deadlines for the next 30 days.</p>
+        </div>
+        <img src="{% static 'assets/earth-night.jpg' %}" alt="">
+    </header>
+    <div class="timetable-layout">
+        <section class="timetable-panel" aria-labelledby="schedule-items-title">
+            <h2 id="schedule-items-title">Upcoming</h2>
+            {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+            {% for warning in warnings %}<p role="status">{{ warning }}</p>{% endfor %}
+            {% if sample %}<p><strong>Sample schedule</strong> · These are example items.</p>{% endif %}
+            <ul class="timetable-tasks schedule-items">
+                {% for item in items %}
+                    <li>
+                        <time class="timetable-time" datetime="{{ item.when|date:'c' }}"{% if not item.all_day %} data-schedule-time{% endif %}>
+                            {% if item.all_day %}{{ item.when|date:'j M Y' }} · All day
+                            {% else %}{% localtime off %}{{ item.when|date:'j M Y, g:i a T' }}{% endlocaltime %}{% endif %}
+                        </time>
+                        <div class="timetable-task-copy">
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.kind }}{% if item.course %} · {{ item.course }}{% endif %}</p>
+                        </div>
+                    </li>
+                {% empty %}
+                    {% if not warnings %}<li class="notice-empty">No events or deadlines in the next 30 days.</li>{% endif %}
+                {% endfor %}
+            </ul>
+        </section>
+        <section class="timetable-panel" aria-labelledby="schedule-account-title">
+            <h2 id="schedule-account-title">Google account</h2>
+            {% if connected %}
+                <p>Connected for this Study Hub session. Schedule has read-only access.</p>
+                <form method="post" action="{% url 'learning:schedule_disconnect' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="calendar-secondary">Disconnect Google</button>
+                </form>
+            {% elif configured %}
+                <p>Connect your Google account to see your own schedule.</p>
+                <form method="post" action="{% url 'learning:schedule_connect' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="timetable-submit">Connect Google</button>
+                </form>
+            {% else %}
+                <p>Google access is unavailable here. You can explore the sample schedule.</p>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}
