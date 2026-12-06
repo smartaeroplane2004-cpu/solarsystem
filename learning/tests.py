@@ -326,3 +326,42 @@ class PlannerTests(TestCase):
         self.client.force_login(self.user)
         self.client.post(change, {'action': 'delete'})
         self.assertFalse(Notice.objects.exists())
+
+@override_settings(STORAGES={
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+})
+class CalendarExportTests(TestCase):
+    def test_private_feed_exports_both_planners_and_repeats(self):
+        from .calendar_export import calendar_key
+
+        owner = get_user_model().objects.create_user(username='calendar-user')
+        other = get_user_model().objects.create_user(username='other-calendar-user')
+        TimetableTask.objects.create(owner=owner, title='Read, then write', day='2026-12-05',
+                                     repeat='weekdays', repeat_until='2026-12-09', start_time='09:00')
+        Notice.objects.create(owner=owner, title='É' * 70, day='2026-12-07', location='Room A; upstairs',
+                              notes='First line\nBEGIN:VEVENT')
+        Notice.objects.create(owner=other, title='Other account', day='2026-12-07')
+        download = reverse('learning:calendar_download')
+        self.assertEqual(self.client.get(download).status_code, 302)
+        feed = reverse('learning:calendar_feed', args=[owner.pk, calendar_key(owner)])
+        response = self.client.get(feed)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('no-store', response['Cache-Control'])
+        self.assertTrue(all(len(line) <= 75 for line in response.content.split(b'\r\n')))
+        content = response.content.decode().replace('\r\n ', '')
+        self.assertIn('DTSTART:20261207T090000', content)
+        self.assertIn('RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20261209T090000', content)
+        self.assertIn('DTSTART;VALUE=DATE:20261207', content)
+        self.assertIn('SUMMARY:' + 'É' * 70, content)
+        self.assertIn(r'SUMMARY:Read\, then write', content)
+        self.assertIn(r'DESCRIPTION:First line\nBEGIN:VEVENT', content)
+        self.assertIn(r'LOCATION:Room A\; upstairs', content)
+        self.assertNotIn('Other account', content)
+        self.assertEqual(self.client.get(feed.replace(str(owner.pk) + '/', str(other.pk) + '/', 1)).status_code, 404)
+        self.client.force_login(owner)
+        self.assertContains(self.client.get(reverse('learning:calendar_connect')), feed)
+        self.assertIn('attachment', self.client.get(download)['Content-Disposition'])
+        owner.set_password('a-new-secret-password')
+        owner.save(update_fields=['password'])
+        self.assertEqual(self.client.get(feed).status_code, 404)

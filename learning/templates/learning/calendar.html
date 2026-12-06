@@ -1,0 +1,28 @@
+﻿{% extends 'learning/base.html' %}
+{% block title %}Connect calendar | Study Hub{% endblock %}
+{% block content %}
+<main class="page-shell timetable-page">
+    <section class="timetable-panel calendar-connect" aria-labelledby="calendar-title">
+        <h1 id="calendar-title">Connect your calendar</h1>
+        <p>See your Daily Timetable and Notice Board in another calendar app. Changes you make in Study Hub appear after the app refreshes its subscription.</p>
+        <h2>Google Calendar</h2>
+        <ol>
+            <li>Open Google Calendar on a computer.</li>
+            <li>Beside <strong>Other calendars</strong>, select <strong>+</strong>, then <strong>From URL</strong>.</li>
+            <li>Paste your subscription link and select <strong>Add calendar</strong>.</li>
+        </ol>
+        <details>
+            <summary>Show private subscription link</summary>
+            <p>Anyone with this link can read your events and notes. Paste it only into calendar apps you trust.</p>
+            <label for="calendar-subscription">Subscription link</label>
+            <input id="calendar-subscription" type="url" value="{{ subscription }}" readonly spellcheck="false">
+        </details>
+        <p>Apple Calendar, Outlook and other apps can also subscribe by URL. Event times use the receiving calendar’s local time zone. Entries without a time show as all-day events.</p>
+        <p>Subscriptions are read-only. To import a one-time copy instead, <a href="{% url 'learning:calendar_download' %}">download the .ics file</a>.</p>
+        <nav class="timetable-actions" aria-label="Back to planner">
+            <a href="{% url 'learning:timetable' %}">Daily Timetable</a>
+            <a href="{% url 'learning:notices' %}">Notice Board</a>
+        </nav>
+    </section>
+</main>
+{% endblock %}
