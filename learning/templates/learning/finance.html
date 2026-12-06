@@ -1,0 +1,65 @@
+﻿{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}Finance | Study Hub{% endblock %}
+{% block tutor_context %}finance{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="{% static 'learning/arcade.css' %}">
+<script src="{% static 'learning/spending.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<main class="page-shell arcade-page finance-page">
+    <a class="back-link" href="{% url 'learning:home' %}#subjects-title">← All subjects</a>
+    <header class="arcade-hero">
+        <div><h1>Finance</h1><p>Practise spending, saving and making a plan for your money.</p><a href="#spending-tracker">Open spending tracker ↓</a></div>
+        {% include 'learning/lesson_art.html' with art='treasure' only %}
+    </header>
+    <nav class="arcade-level-nav" aria-label="Finance levels">
+        {% for id, level, lessons in levels %}<a href="#{{ id }}">{{ level }}</a>{% endfor %}
+        <a href="#spending-tracker">Spending tracker</a>
+    </nav>
+    {% for id, level, lessons in levels %}
+        <section class="arcade-level" aria-labelledby="{{ id }}">
+            <h2 id="{{ id }}">{{ level }}</h2>
+            <div class="finance-lessons">
+                {% for title, explanation, question, answer in lessons %}
+                    <article class="arcade-step">
+                        <h3>{{ title }}</h3>
+                        <p>{{ explanation }}</p>
+                        <div class="course-practice">
+                            <h4>Try it</h4>
+                            <p>{{ question }}</p>
+                            <details><summary>Check your answer</summary><p>{{ answer }}</p></details>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+    <section class="arcade-level" id="spending-tracker" aria-labelledby="spending-title">
+        <h2 id="spending-title">Spending tracker</h2>
+        <p>See where your money goes. Entries use Australian dollars and stay in this browser.</p>
+        <noscript><p>Turn on JavaScript to track your spending.</p></noscript>
+        <div class="timetable-layout" id="spending-app" hidden>
+            <section class="timetable-panel" aria-labelledby="spending-form-title">
+                <h3 id="spending-form-title">Add spending</h3>
+                <form class="timetable-form" id="spending-form">
+                    <div><label for="spending-name">What did you buy?</label><input id="spending-name" name="title" maxlength="80" required placeholder="Example: lunch"></div>
+                    <div><label for="spending-amount">Amount (AUD)</label><input id="spending-amount" name="amount" inputmode="decimal" maxlength="8" placeholder="0.00" required></div>
+                    <div><label for="spending-purpose">Purpose</label><select id="spending-purpose" name="purpose">{% for purpose in purposes %}<option>{{ purpose }}</option>{% endfor %}</select></div>
+                    <div><label for="spending-date">Date</label><input id="spending-date" name="day" type="date" min="1900-01-01" max="9999-12-31" required></div>
+                    <button type="submit" class="timetable-submit">Add spending</button>
+                    <button type="button" id="spending-cancel" class="calendar-secondary" hidden>Cancel edit</button>
+                    <p id="spending-status" role="status"></p>
+                </form>
+            </section>
+            <section class="timetable-panel" aria-labelledby="spending-summary-title">
+                <h3 id="spending-summary-title">Your spending</h3>
+                <div class="timetable-date"><label for="spending-month">Month</label><input id="spending-month" type="month"></div>
+                <p id="spending-total" aria-live="polite"></p>
+                <ul class="finance-purpose-list" id="spending-purposes" aria-label="Totals by purpose"></ul>
+                <ul class="timetable-tasks finance-entries" id="spending-entries" aria-label="Spending entries"></ul>
+            </section>
+        </div>
+    </section>
+</main>
+{% endblock %}

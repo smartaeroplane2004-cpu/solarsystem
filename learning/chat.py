@@ -20,6 +20,7 @@ logger = logging.getLogger(__name__)
 COURSES = {'english': ENGLISH, 'mathematics': MATHEMATICS}
 STAGES = ('Mission Briefing', 'Interactive Lab', 'Field Log Check', 'Final Mission Challenge')
 TOPICS = {
+    'finance': ('Finance', 'Plan how to use money, set a savings goal and track what each purchase was for.'),
     'general': ('Study Hub', 'Choose one concept you want to understand, then try explaining it in your own words.'),
     'science': ('Solar System science', 'The planets differ in size, orbit, gravity and atmosphere. Compare one property at a time.'),
     'django': ('Django request flow', 'Trace the request from the URL dispatcher to the view and then to the response.'),

@@ -86,6 +86,12 @@ def home(request):
 			'description': 'Follow a web request through URLs, views, templates and models, then build your first page.',
 			'route': 'learning:django',
 		},
+		{
+			'number': '05',
+			'name': 'Finance',
+			'description': 'Learn to budget, save and compare costs. Use the spending tracker to see where your money goes.',
+			'route': 'learning:finance',
+		},
 	]
 	return render(request, 'learning/home.html', {'subjects': subjects, 'space_photos': SPACE_PHOTOS, 'missions': MISSIONS})
 
