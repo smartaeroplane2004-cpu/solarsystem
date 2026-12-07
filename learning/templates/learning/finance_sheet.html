@@ -1,0 +1,26 @@
+﻿<p>Amounts are in Australian dollars. Entries stay in this browser.</p>
+<noscript><p>Turn on JavaScript to use this sheet.</p></noscript>
+<div class="timetable-layout" data-finance-sheet="{{ sheet }}" hidden>
+    <section class="timetable-panel" aria-labelledby="{{ sheet }}-form-title">
+        <h3 id="{{ sheet }}-form-title" data-sheet-form-title>Add an entry</h3>
+        <form class="timetable-form">
+            <div><label for="{{ sheet }}-type">Type</label><select id="{{ sheet }}-type" name="kind"><option value="positive">{{ positive }}</option><option value="negative">{{ negative }}</option></select></div>
+            <div><label for="{{ sheet }}-name">{{ label }}</label><input id="{{ sheet }}-name" name="title" maxlength="80" required></div>
+            <div><label for="{{ sheet }}-amount">Amount (AUD)</label><input id="{{ sheet }}-amount" name="amount" inputmode="decimal" maxlength="8" placeholder="0.00" required></div>
+            {% if monthly %}<div><label for="{{ sheet }}-day">Date</label><input id="{{ sheet }}-day" name="day" type="date" min="1900-01-01" max="9999-12-31" required></div>{% endif %}
+            <button type="submit" class="timetable-submit">Add entry</button>
+            <button type="button" class="calendar-secondary" data-sheet-cancel hidden>Cancel edit</button>
+            <p role="status" data-sheet-status></p>
+        </form>
+    </section>
+    <section class="timetable-panel" aria-labelledby="{{ sheet }}-summary-title">
+        <h3 id="{{ sheet }}-summary-title">Summary</h3>
+        {% if monthly %}<div class="timetable-date"><label for="{{ sheet }}-month">Month</label><input id="{{ sheet }}-month" type="month" data-sheet-month></div>{% endif %}
+        <dl class="finance-sheet-totals" aria-live="polite">
+            <div><dt>{% if monthly %}Income{% else %}Assets{% endif %}</dt><dd data-sheet-positive></dd></div>
+            <div><dt>{% if monthly %}Expenses{% else %}Liabilities{% endif %}</dt><dd data-sheet-negative></dd></div>
+            <div><dt data-sheet-result-label>{% if monthly %}Profit or loss{% else %}Net worth{% endif %}</dt><dd data-sheet-result></dd></div>
+        </dl>
+        <ul class="timetable-tasks finance-entries" data-sheet-entries aria-label="{{ positive }} and {{ negative }} entries"></ul>
+    </section>
+</div>

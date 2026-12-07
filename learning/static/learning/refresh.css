@@ -302,3 +302,8 @@ a.subject-row:hover { padding: 23px; background: #e0ecc9; transform: translateY(
 .finance-entries h4 { margin: 0 0 4px; overflow-wrap: anywhere; }
 .finance-entries .notice-empty { display: block; }
 .finance-page [role="status"]:empty { display: none; }
+
+.finance-sheet-totals { display: grid; gap: 6px; }
+.finance-sheet-totals > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--arcade-light); border-radius: 8px; }
+.finance-sheet-totals > div:last-child { font-weight: 700; }
+.finance-sheet-totals dd { margin: 0; text-align: right; }

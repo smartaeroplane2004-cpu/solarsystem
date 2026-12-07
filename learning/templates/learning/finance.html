@@ -5,6 +5,7 @@
 {% block scripts %}
 <link rel="stylesheet" href="{% static 'learning/arcade.css' %}">
 <script src="{% static 'learning/spending.js' %}" defer></script>
+<script src="{% static 'learning/finance-sheets.js' %}" defer></script>
 {% endblock %}
 {% block content %}
 <main class="page-shell arcade-page finance-page">
@@ -16,6 +17,8 @@
     <nav class="arcade-level-nav" aria-label="Finance levels">
         {% for id, level, lessons in levels %}<a href="#{{ id }}">{{ level }}</a>{% endfor %}
         <a href="#spending-tracker">Spending tracker</a>
+        <a href="#assets-liabilities">Assets &amp; Liabilities</a>
+        <a href="#profit-loss">Profit &amp; Loss</a>
     </nav>
     {% for id, level, lessons in levels %}
         <section class="arcade-level" aria-labelledby="{{ id }}">
@@ -60,6 +63,18 @@
                 <ul class="timetable-tasks finance-entries" id="spending-entries" aria-label="Spending entries"></ul>
             </section>
         </div>
+    </section>
+    <section class="arcade-level" id="assets-liabilities" aria-labelledby="assets-title">
+        <h2 id="assets-title">Assets &amp; Liabilities</h2>
+        <p>An asset is something you own with value. A liability is money you owe. Subtract what you owe from what you own to find your net worth.</p>
+        <p>If you have $50 in savings and owe $12, your net worth is $38.</p>
+        {% include 'learning/finance_sheet.html' with sheet='balance' positive='Asset' negative='Liability' label='What do you own or owe?' %}
+    </section>
+    <section class="arcade-level" id="profit-loss" aria-labelledby="profit-title">
+        <h2 id="profit-title">Profit &amp; Loss</h2>
+        <p>Record money received and costs paid for a project. If a lemonade stand takes in $25 and pays $9 for supplies, it makes a $16 profit. If costs are higher than income, the difference is a loss.</p>
+        <p>Enter project costs here. Your personal spending tracker is separate.</p>
+        {% include 'learning/finance_sheet.html' with sheet='project' positive='Income' negative='Expense' label='What did you earn or pay for?' monthly=True %}
     </section>
 </main>
 {% endblock %}
