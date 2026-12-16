@@ -1,0 +1,44 @@
+﻿{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}Piano Practice | Study Hub{% endblock %}
+{% block scripts %}<script src="{% static 'learning/piano.js' %}" defer></script>{% endblock %}
+{% block content %}
+<main class="page-shell timetable-page">
+    <a class="back-link" href="{% url 'learning:home' %}#subjects-title">← All subjects</a>
+    <header class="timetable-hero">
+        <div><h1>Piano Practice</h1><p>Turn your teacher’s instructions into a practice checklist.</p></div>
+    </header>
+    <noscript><p>Turn on JavaScript to use your practice checklist.</p></noscript>
+    <div class="timetable-layout" id="piano-checklist" hidden>
+        <section class="timetable-panel" aria-labelledby="piano-list-title">
+            <h2 id="piano-list-title">Practice tasks</h2>
+            <p id="piano-progress" aria-live="polite"></p>
+            <ul class="timetable-tasks piano-tasks" id="piano-open"></ul>
+            <details id="piano-completed">
+                <summary id="piano-completed-count">Completed</summary>
+                <ul class="timetable-tasks piano-tasks" id="piano-done"></ul>
+            </details>
+        </section>
+        <section class="timetable-panel" aria-labelledby="piano-add-title">
+            <h2 id="piano-add-title">Add practice</h2>
+            <form class="timetable-form" id="piano-import">
+                <div><label for="piano-message">Paste a message or type a task</label><textarea id="piano-message" rows="5" maxlength="12000" required placeholder="Example: Practise C major slowly."></textarea></div>
+                <label class="piano-checkbox"><input id="piano-split" type="checkbox"> Create one task per line</label>
+                <button class="timetable-submit" type="submit">Add to checklist</button>
+            </form>
+            <p id="piano-status" role="status"></p>
+            <p>Tasks are saved in this browser.</p>
+        </section>
+    </div>
+    <dialog class="timetable-panel piano-edit" id="piano-edit" aria-labelledby="piano-edit-title">
+        <h2 id="piano-edit-title">Edit task</h2>
+        <form class="timetable-form" id="piano-edit-form">
+            <div><label for="piano-title">Task</label><input id="piano-title" maxlength="120" required></div>
+            <div><label for="piano-notes">Notes</label><textarea id="piano-notes" rows="5" maxlength="12000"></textarea></div>
+            <div><label for="piano-due">Due date (optional)</label><input id="piano-due" type="date"></div>
+            <button class="timetable-submit" type="submit">Save changes</button>
+            <button class="calendar-secondary" id="piano-cancel" type="button">Cancel</button>
+        </form>
+    </dialog>
+</main>
+{% endblock %}

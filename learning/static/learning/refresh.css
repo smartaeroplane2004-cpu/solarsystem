@@ -307,3 +307,13 @@ a.subject-row:hover { padding: 23px; background: #e0ecc9; transform: translateY(
 .finance-sheet-totals > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--arcade-light); border-radius: 8px; }
 .finance-sheet-totals > div:last-child { font-weight: 700; }
 .finance-sheet-totals dd { margin: 0; text-align: right; }
+
+.piano-tasks li { grid-template-columns: 28px minmax(0, 1fr); }
+.piano-tasks input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--green); }
+.piano-tasks .notice-empty { display: block; }
+.piano-checkbox { display: flex !important; align-items: center; gap: 8px; }
+.piano-checkbox input { width: auto; }
+.piano-edit { width: min(90vw, 520px); }
+.piano-edit::backdrop { background: #0a2028a8; }
+#piano-completed { margin-top: 14px; }
+#piano-completed summary { cursor: pointer; }

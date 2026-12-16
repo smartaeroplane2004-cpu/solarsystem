@@ -92,6 +92,12 @@ def home(request):
 			'description': 'Learn to budget, save and compare costs. Use the spending tracker to see where your money goes.',
 			'route': 'learning:finance',
 		},
+		{
+			'number': '06',
+			'name': 'Piano',
+			'description': 'Paste your teacher’s instructions and turn them into a practice checklist.',
+			'route': 'learning:piano',
+		},
 	]
 	return render(request, 'learning/home.html', {'subjects': subjects, 'space_photos': SPACE_PHOTOS, 'missions': MISSIONS})
 
