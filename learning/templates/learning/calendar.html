@@ -3,10 +3,15 @@
 {% block title %}Connect calendar | Study Hub{% endblock %}
 {% block scripts %}<script src="{% static 'learning/calendar-connect.js' %}" defer></script>{% endblock %}
 {% block content %}
-<main class="page-shell timetable-page">
-    <section class="timetable-panel calendar-connect" aria-labelledby="calendar-title">
-        <h1 id="calendar-title">Connect your calendar</h1>
-        <p>See your Study Hub tasks and notices in Google Calendar. Set it up on a computer.</p>
+<main class="page-shell timetable-page planner-refresh planner-purple">
+    <header class="timetable-hero planner-banner">
+        <div>
+            <h1 id="calendar-title">Connect your calendar</h1>
+            <p>See your Study Hub tasks and notices in Google Calendar. Set it up on a computer.</p>
+        </div>
+        {% include 'learning/planner_photo.html' with photo='learning/photos/jupiter.jpg' description='Jupiter with colourful bands of swirling clouds' only %}
+    </header>
+    <section class="timetable-panel calendar-connect" aria-label="Calendar setup">
         <ol class="calendar-steps">
             <li>
                 <h2>Copy your link</h2>

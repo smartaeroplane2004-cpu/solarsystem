@@ -3,15 +3,15 @@
 {% block title %}Daily Timetable | Study Hub{% endblock %}
 {% block tutor_context %}timetable{% endblock %}
 {% block content %}
-<main class="page-shell timetable-page">
-    <header class="timetable-hero">
+<main class="page-shell timetable-page planner-refresh planner-blue">
+    <header class="timetable-hero planner-banner">
         <div>
             <h1>Daily Timetable</h1>
-            <p>Plan your study sessions, keep track of assignments and make room for breaks.</p>
+            <p>Make a plan for today. Add what you want to do, then tick it off when you’re done.</p>
             <a class="planner-hero-link" href="{% url 'learning:notices' %}">Open Notice Board →</a>
             <a class="planner-hero-link" href="{% url 'learning:calendar_connect' %}">Connect calendar →</a>
         </div>
-        <img src="{% static 'assets/earth-night.jpg' %}" alt="" fetchpriority="high">
+        {% include 'learning/planner_photo.html' with photo='learning/photos/earth.jpg' description='Earth photographed from space' only %}
     </header>
     {% url 'learning:timetable' as timetable_url %}
     <div class="timetable-layout">

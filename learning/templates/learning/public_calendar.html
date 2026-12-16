@@ -3,14 +3,14 @@
 {% block title %}Public Calendar | Study Hub{% endblock %}
 {% block scripts %}<script src="{% static 'learning/public-calendar.js' %}" defer></script>{% endblock %}
 {% block content %}
-<main class="page-shell timetable-page public-calendar">
-    <header class="timetable-hero">
+<main class="page-shell timetable-page public-calendar planner-refresh planner-purple">
+    <header class="timetable-hero planner-banner">
         <div>
             <h1>Public Calendar</h1>
-            <p>Pick a Google calendar to view and make your own plans. You can start without a Study Hub account.</p>
+            <p>See what’s coming up and add plans of your own. You can start without a Study Hub account.</p>
             <a class="planner-hero-link" href="{% url 'learning:calendar_connect' %}">Connect your signed-in planner →</a>
         </div>
-        <img src="{% static 'assets/earth-night.jpg' %}" alt="">
+        {% include 'learning/planner_photo.html' with photo='learning/photos/saturn.jpg' description='Saturn and its bright rings' only %}
     </header>
     <div class="timetable-layout public-calendar-layout">
         <section class="timetable-panel" aria-labelledby="public-google-title">

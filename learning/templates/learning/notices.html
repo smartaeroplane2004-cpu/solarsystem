@@ -3,15 +3,15 @@
 {% block title %}Notice Board | Study Hub{% endblock %}
 {% block tutor_context %}notices{% endblock %}
 {% block content %}
-<main class="page-shell timetable-page notice-page">
-    <header class="timetable-hero">
+<main class="page-shell timetable-page notice-page planner-refresh planner-peach">
+    <header class="timetable-hero planner-banner">
         <div>
             <h1>Notice Board</h1>
-            <p>Keep tests, competitions, appointments and deadlines in one place.</p>
+            <p>Keep track of big days, from your next test to a competition you’re excited about.</p>
             <a class="planner-hero-link" href="{% url 'learning:timetable' %}">Open Daily Timetable →</a>
             <a class="planner-hero-link" href="{% url 'learning:calendar_connect' %}">Connect calendar →</a>
         </div>
-        <img src="{% static 'assets/milky-way.jpg' %}" alt="" fetchpriority="high">
+        {% include 'learning/planner_photo.html' with photo='learning/photos/mars.jpg' description='Mars with rust-coloured plains and bright polar ice' only %}
     </header>
     <div class="timetable-layout">
         <div class="timetable-panel">
