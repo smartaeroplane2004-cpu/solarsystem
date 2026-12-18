@@ -4,6 +4,7 @@ from django.views.generic import TemplateView
 
 from . import calendar_export, chat, courses, finance, missions, notices, schedule, timetable, views
 from .english_course import COURSE as ENGLISH_COURSE
+from . import leaderboard
 from .mathematics_course import COURSE as MATHEMATICS_COURSE
 
 app_name = 'learning'
@@ -14,6 +15,10 @@ urlpatterns = [
     path('accounts/logout/', LogoutView.as_view(), name='logout'),
     path('', views.home, name='home'),
     path('api/chat', chat.chat, name='chat'),
+    path('leaderboard/', leaderboard.leaderboard, name='leaderboard'),
+    path('leaderboard/join/', leaderboard.join, name='league_join'),
+    path('leaderboard/leave/', leaderboard.leave, name='league_leave'),
+    path('leaderboard/progress/', leaderboard.sync_progress, name='league_progress'),
     path('missions/<slug:slug>/', missions.mission, name='mission'),
     path('science/', views.science, name='science'),
     path('english/', courses.course, {'curriculum': ENGLISH_COURSE}, name='english'),

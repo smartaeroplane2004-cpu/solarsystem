@@ -1,0 +1,51 @@
+﻿{% extends 'learning/base.html' %}
+{% block title %}Leaderboard | Study Hub{% endblock %}
+{% block content %}
+<main class="page-shell timetable-page planner-refresh planner-purple">
+    <header class="timetable-hero planner-banner">
+        <div>
+            <h1>Leaderboard</h1>
+            <p>Earn one point for each completed lesson or mission step and each arcade star.</p>
+        </div>
+        {% include 'learning/planner_photo.html' with photo='learning/photos/saturn.jpg' description='Saturn and its bright rings' only %}
+    </header>
+    {% if own %}
+        <section class="timetable-panel league-board" aria-labelledby="league-title">
+            <h2 id="league-title">{{ league }} League</h2>
+            <p>{{ rows|length }} of {{ capacity }} learners. You’re {{ own.alias }} and have {{ own.points }} point{{ own.points|pluralize }}.</p>
+            <div class="league-table-wrap" tabindex="0" role="region" aria-label="League rankings">
+                <table class="league-table">
+                    <thead><tr><th scope="col">Rank</th><th scope="col">Learner</th><th scope="col">Points</th><th scope="col">Lessons</th><th scope="col">Missions</th><th scope="col">Stars</th></tr></thead>
+                    <tbody>
+                    {% for row in rows %}
+                        <tr{% if row.member_id == member.pk %} class="league-own-row"{% endif %}>
+                            <td>{{ row.rank }}</td><th scope="row">{{ row.alias }}{% if row.member_id == member.pk %} (you){% endif %}</th>
+                            <td>{{ row.points }}</td><td>{{ row.lessons }}</td><td>{{ row.missions }}</td><td>{{ row.stars }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p>New progress is shared as you play. If you’ve studied on this browser before, you can import that progress too.</p>
+            <div class="timetable-actions">
+                <button class="timetable-submit" type="button" id="league-import" hidden>Import progress from this browser</button>
+                <form method="post" action="{% url 'learning:league_leave' %}">
+                    {% csrf_token %}
+                    <button type="submit">Leave league</button>
+                </form>
+            </div>
+            <p id="league-sync-status" role="status"></p>
+        </section>
+        {{ progress_keys|json_script:"league-progress-keys" }}
+    {% else %}
+        <section class="timetable-panel league-board">
+            <h2>Join a league</h2>
+            <p>Compare your progress with up to 24 other learners. Your league sees your assigned nickname, points and completion totals.</p>
+            <form method="post" action="{% url 'learning:league_join' %}">
+                {% csrf_token %}
+                <button class="timetable-submit" type="submit">Join a league</button>
+            </form>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

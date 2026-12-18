@@ -457,3 +457,50 @@ class ScheduleTests(TestCase):
         self.assertEqual(items[0]['when'], datetime(2026, 12, 7, 3, tzinfo=timezone.utc))
         self.assertIn('studentId=me', fetch.call_args_list[0].args[0])
         self.assertIn('pageToken=second', fetch.call_args.args[0])
+
+class LeagueLeaderboardTests(TestCase):
+    def test_leagues_cap_membership_and_separate_rankings(self):
+        from django.contrib.auth import get_user_model
+        from django.test import Client
+        from django.urls import reverse
+
+        from .models import LeagueMember
+
+        users = [get_user_model().objects.create_user(username=f'league-private-{i}') for i in range(26)]
+        members = [LeagueMember.objects.create(user=user) for user in users]
+        self.client.force_login(users[0])
+        board = reverse('learning:leaderboard')
+        self.assertEqual(Client().get(board).status_code, 302)
+        with override_settings(STORAGES={
+            'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+            'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+        }):
+            first = self.client.get(board)
+            self.assertEqual(first.context['league'], 'Quartz')
+            self.assertEqual(len(first.context['rows']), 25)
+            self.assertNotContains(first, users[1].username)
+            self.assertNotIn(members[-1].pk, [row['member_id'] for row in first.context['rows']])
+            self.client.force_login(users[-1])
+            second = self.client.get(board)
+            self.assertEqual(second.context['league'], 'Neon')
+            self.assertEqual(len(second.context['rows']), 1)
+
+    def test_sync_is_opt_in_bounded_and_repeat_safe(self):
+        from django.contrib.auth import get_user_model
+        from django.urls import reverse
+
+        from .models import LeagueMember
+
+        user = get_user_model().objects.create_user(username='league-first')
+        self.client.force_login(user)
+        sync = reverse('learning:league_progress')
+        key = 'english:foundations-1'
+        self.assertEqual(self.client.post(sync, {key: [2, 0]}, content_type='application/json').status_code, 403)
+        self.client.post(reverse('learning:league_join'))
+        for payload in [{key: [2, 0]}, {key: [3, 2]}, {key: [2, 0]}]:
+            self.assertEqual(self.client.post(sync, payload, content_type='application/json').status_code, 200)
+        self.assertEqual(self.client.post(sync, {key: [99, 0]}, content_type='application/json').status_code, 400)
+        self.assertEqual(LeagueMember.objects.get(user=user).progress, {key: [3, 2]})
+        self.client.post(reverse('learning:league_leave'))
+        self.assertEqual(self.client.post(sync, {key: [3, 3]}, content_type='application/json').status_code, 403)
+        self.assertFalse(LeagueMember.objects.get(user=user).visible)

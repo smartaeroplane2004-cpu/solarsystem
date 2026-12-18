@@ -434,3 +434,10 @@ a.subject-row:hover { padding: 23px; background: #e0ecc9; transform: translateY(
     .planner-photo::before { width: 52%; }
     .planner-photo::after { width: 67%; }
 }
+
+.league-board { margin-top: 24px; }
+.league-table-wrap { overflow-x: auto; }
+.league-table { width: 100%; border-collapse: collapse; text-align: left; }
+.league-table :is(th, td) { padding: 10px; border-bottom: 1px solid var(--planner-edge); }
+.league-table thead { color: var(--planner-ink); background: var(--planner-fill); }
+.league-own-row { background: var(--planner-fill); font-weight: 750; }

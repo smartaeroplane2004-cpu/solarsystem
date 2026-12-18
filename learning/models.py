@@ -58,3 +58,9 @@ class Notice(models.Model):
 
     class Meta:
         indexes = [models.Index(fields=['owner', 'day'])]
+
+
+class LeagueMember(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    visible = models.BooleanField(default=True)
+    progress = models.JSONField(default=dict, blank=True)

@@ -28,5 +28,8 @@ export function saveProgress(slug, change) {
     } catch {
         memory.set(slug, next);
     }
+    document.dispatchEvent(new CustomEvent('study-progress', { detail: {
+        key: 'mission:' + slug, values: [change.completed ?? 0, 0],
+    } }));
     return next;
 }

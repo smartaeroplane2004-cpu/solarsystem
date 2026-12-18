@@ -25,5 +25,8 @@ export function saveTopic(key, changes) {
     } catch {
         memory.set(key, record);
     }
+    document.dispatchEvent(new CustomEvent('study-progress', { detail: {
+        key, values: [changes.steps ?? (changes.stars === undefined ? 0 : 3), changes.stars ?? 0],
+    } }));
     return record;
 }
