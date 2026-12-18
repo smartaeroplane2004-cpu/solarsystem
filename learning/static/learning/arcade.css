@@ -188,3 +188,22 @@
 .lesson-fraction { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; max-width: 26rem; }
 .lesson-fraction span { padding: 10px; text-align: center; background: white; border: 2px solid #5740a0; border-radius: 7px; font-weight: 750; }
 .lesson-fraction span:nth-child(-n+2) { background: #d4c6ff; }
+
+.lesson-coach {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin: 12px 0 20px;
+    padding: 14px;
+    border: 1px solid var(--arcade-line);
+    border-radius: 16px;
+    background: var(--arcade-light);
+}
+.lesson-coach .arcade-art { border-radius: 10px; }
+.lesson-coach-copy > strong { color: var(--arcade-accent); }
+.lesson-coach-copy > p { margin: 6px 0 12px; white-space: pre-line; }
+@media (max-width: 440px) {
+    .lesson-coach { grid-template-columns: 1fr; }
+    .lesson-coach .arcade-art { width: 72px; }
+}

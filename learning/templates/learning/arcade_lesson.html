@@ -13,7 +13,18 @@
         <div><p>{{ course.name }} · {{ lesson.level }}</p><h1>{{ lesson.title }}</h1></div>
         {% include 'learning/lesson_art.html' with art=lesson.art only %}
     </header>
-    <button type="button" class="arcade-primary" data-open-teacher hidden>Learn with the {{ course.name }} Teacher</button>
+    <aside class="lesson-coach" id="lesson-coach" aria-label="{{ course.name }} teacher" hidden>
+        {% include 'learning/lesson_art.html' with art=lesson.art only %}
+        <div class="lesson-coach-copy">
+            <strong>{{ course.name }} Teacher</strong>
+            <p id="lesson-coach-message" role="status"></p>
+            <div class="arcade-step-actions">
+                <button type="button" class="arcade-secondary" id="lesson-voice" aria-pressed="false" hidden>Read aloud</button>
+                <button type="button" class="arcade-secondary" id="lesson-replay" hidden>Read again</button>
+                <button type="button" class="arcade-secondary" data-open-teacher hidden>Ask the teacher</button>
+            </div>
+        </div>
+    </aside>
     <div class="arcade-lesson-controls" hidden>
         <label class="arcade-progress">Lesson progress <progress max="3" value="0"></progress><span aria-live="polite"></span></label>
         <nav class="arcade-level-nav" aria-label="Lesson steps">

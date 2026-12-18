@@ -33,7 +33,7 @@
     const teacherButton = document.querySelector('[data-open-teacher]');
     if (teacherButton) {
         teacherButton.hidden = false;
-        const title = teacherButton.textContent.replace('Learn with the ', '').trim();
+        const title = teacherButton.closest('#lesson-coach').getAttribute('aria-label');
         widget.querySelector('.tutor-heading h2').textContent = title;
         toggle.textContent = '✦ ' + title;
         teacherButton.addEventListener('click', () => setOpen(true));
@@ -128,6 +128,9 @@
             if (!response.ok) throw new Error(data.error || 'Try sending your message again.');
             if (controller.signal.aborted) return;
             addMessage('assistant', data.reply);
+            if (teacherButton) {
+                document.dispatchEvent(new CustomEvent('lesson-teacher-reply', { detail: data.reply }));
+            }
             history = [...history, { role: 'user', content: message }, { role: 'assistant', content: data.reply }].slice(-6);
             status.textContent = {
                 live: 'Live tutor',
