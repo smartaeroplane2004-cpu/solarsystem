@@ -1,8 +1,14 @@
 ﻿from django.http import Http404
 from django.shortcuts import render
+import re
 
 from .arcade_data import ARCADES, GAMES
 from .teaching import STRETCH
+
+
+def lesson_points(paragraph):
+    # Split at sentence endings, keeping decimal numbers and quotations together.
+    return re.split(r'(?:(?<=[.!?])|(?<=[.!?][”’]))\s+(?=[A-Z“])', paragraph)
 
 
 def course(request, curriculum, topic_id=None):
@@ -17,7 +23,8 @@ def course(request, curriculum, topic_id=None):
             activity = ARCADES[subject][identifier]
             game_name, instruction, game_art = GAMES[activity['game']]
             lesson = {
-                'id': identifier, 'title': title, 'paragraphs': paragraphs, 'exercise': exercise,
+                'id': identifier, 'title': title, 'ideas': [lesson_points(paragraph) for paragraph in paragraphs],
+                'exercise': exercise,
                 'answer': answer, 'level': level_name, 'art': activity['art'], 'game_name': game_name,
                 'game_art': game_art,
                 'stretch': STRETCH[subject][identifier],

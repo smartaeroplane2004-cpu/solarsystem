@@ -207,3 +207,10 @@
     .lesson-coach { grid-template-columns: 1fr; }
     .lesson-coach .arcade-art { width: 72px; }
 }
+
+.arcade-walkthrough article { max-width: 72ch; padding: clamp(14px, 3vw, 22px); }
+.arcade-walkthrough article .lesson-key-point { font-weight: 750; font-size: 1.1rem; }
+.lesson-points { display: grid; gap: 8px; margin: 12px 0 0; padding-inline-start: 1.2em; line-height: 1.55; }
+.lesson-points li::marker { color: var(--arcade-accent); }
+.lesson-check-question { font-size: 1.1rem; font-weight: 700; }
+.lesson-coach-copy > p { max-width: 65ch; }

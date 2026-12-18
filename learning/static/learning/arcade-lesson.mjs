@@ -30,12 +30,13 @@ function showStep(index, focus = true) {
     meter.value = progress.steps;
     status.textContent = `${progress.steps} of 3 steps complete`;
     const guidance = [
-        ideas[idea].querySelector('p').textContent,
-        labNext.disabled ? data.lab[1] : 'You’ve finished this activity. Ready to check what you learned?',
-        question,
-        `Your game is unlocked! ${data.instruction}`,
+        ideaPrompt(),
+        labNext.disabled ? 'Try the activity below. Notice what changes as you go.' : 'You’ve finished this activity. Ready to check what you learned?',
+        'Think back to the example, then choose the answer that fits.',
+        'Your game is unlocked. Put what you learned into practice!',
     ];
-    coach.show(sections[step].querySelector('h2'), guidance[step], focus);
+    const narration = [ideaNarration(), labNext.disabled ? data.lab[1] : guidance[1], question, data.instruction];
+    coach.show(sections[step].querySelector('h2'), guidance[step], focus, narration[step]);
     if (step === 3) {
         stopArcade = mountArcade(document.getElementById('topic-game'), data, progress, (score, stars) => {
             progress = saveTopic(data.key, { best: score, stars });
@@ -55,12 +56,21 @@ const walkNext = document.getElementById('walk-next');
 const walkBack = document.getElementById('walk-back');
 const walkStatus = document.getElementById('walk-status');
 let idea = 0;
+function ideaPrompt() {
+    if (idea === 0) return 'Start with the key point, then read the details below.';
+    return 'Read this idea next. How does it connect to what you just learned?';
+}
+
+function ideaNarration() {
+    return [...ideas[idea].querySelectorAll('p, li')].map(point => point.textContent.trim()).join(' ');
+}
+
 function showIdea() {
     ideas.forEach((article, index) => { article.hidden = index !== idea; });
     walkBack.disabled = idea === 0;
     walkNext.textContent = idea === ideas.length - 1 ? 'Continue to the activity' : 'Next idea';
     walkStatus.textContent = `Idea ${idea + 1} of ${ideas.length}`;
-    if (step === 0) coach.say(ideas[idea].querySelector('p').textContent);
+    if (step === 0) coach.say(ideaPrompt(), true, ideaNarration());
 }
 walkBack.addEventListener('click', () => { idea--; showIdea(); });
 walkNext.addEventListener('click', () => {
@@ -83,16 +93,16 @@ const unlock = document.getElementById('unlock-game');
 const [question, answer, wrongA, wrongB, explanation] = data.check;
 const options = element('div', null, { class: 'arcade-step-actions' });
 unlock.disabled = progress.steps < 3;
-checkHost.append(element('p', question), options);
+checkHost.append(element('p', question, { class: 'lesson-check-question' }), options);
 for (const option of shuffle([answer, wrongA, wrongB])) {
     options.append(button(option, event => {
         if (option === answer) {
-            coach.say(`Correct! ${explanation} You’re ready for the arcade.\n\n${question}`);
+            coach.say(`Correct! ${explanation} You’re ready for the arcade.`);
             for (const choice of options.children) choice.disabled = choice !== event.currentTarget;
             event.currentTarget.classList.add('arcade-answer-correct');
             unlock.disabled = false;
         } else {
-            coach.say(`Take another look. Which part of the activity could help you decide?\n\n${question}`);
+            coach.say('Take another look. Which part of the activity could help you decide?');
         }
     }, 'arcade-secondary'));
 }

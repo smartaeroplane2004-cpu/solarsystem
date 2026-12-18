@@ -7,6 +7,7 @@ export function createCoach() {
     const speech = window.speechSynthesis;
     const supported = Boolean(speech && window.SpeechSynthesisUtterance);
     let enabled = false;
+    let narration = '';
 
     function speak(words) {
         if (!enabled || !words) return;
@@ -17,9 +18,10 @@ export function createCoach() {
         speech.speak(line);
     }
 
-    function say(words, aloud = true) {
+    function say(words, aloud = true, spokenWords = words) {
         message.textContent = words;
-        if (aloud) speak(words);
+        narration = spokenWords;
+        if (aloud) speak(narration);
     }
 
     if (supported) {
@@ -28,10 +30,10 @@ export function createCoach() {
             enabled = !enabled;
             voice.setAttribute('aria-pressed', String(enabled));
             replay.hidden = !enabled;
-            if (enabled) speak(message.textContent);
+            if (enabled) speak(narration);
             else speech.cancel();
         });
-        replay.addEventListener('click', () => speak(message.textContent));
+        replay.addEventListener('click', () => speak(narration));
         document.addEventListener('lesson-teacher-reply', event => speak(event.detail));
         window.addEventListener('pagehide', () => {
             if (enabled) speech.cancel();
@@ -39,11 +41,11 @@ export function createCoach() {
     }
 
     return {
-        show(heading, words, aloud) {
+        show(heading, words, aloud, spokenWords) {
             card.hidden = false;
             // The arcade title is inside its illustrated launcher.
             (heading.closest('.arcade-game-launch') || heading).after(card);
-            say(words, aloud);
+            say(words, aloud, spokenWords);
         },
         say,
     };
