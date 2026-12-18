@@ -17,6 +17,8 @@ function showStep(index, focus = true) {
     stopArcade?.();
     stopArcade = null;
     step = index;
+    document.body.dataset.tutorContext = data.key + ([':explore', ':lab', ':check', ':arcade'][index]);
+    document.dispatchEvent(new Event('mission-context'));
     sections.forEach((section, position) => { section.hidden = position !== step; });
     nav.forEach((control, position) => {
         control.disabled = position > progress.steps;

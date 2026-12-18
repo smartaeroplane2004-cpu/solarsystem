@@ -176,3 +176,15 @@
 @media (prefers-reduced-motion: reduce) {
     .arcade-page *, .arcade-page *::before, .arcade-page *::after { animation: none !important; transition: none !important; }
 }
+
+.lesson-map { margin: 20px 0; padding: 16px; border-radius: 16px; background: var(--arcade-light); }
+.lesson-map figcaption { font-weight: 800; font-size: 1.18rem; margin-bottom: 12px; }
+.lesson-map ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.lesson-map li { padding: 10px; border-radius: 9px; background: white; border-top: 4px solid #9c72cd; }
+.lesson-map li:nth-child(3n+2) { border-color: #32a99c; }
+.lesson-map li:nth-child(3n) { border-color: #ed9e4a; }
+.lesson-map li strong, .lesson-map li span { display: block; }
+.lesson-map li span { margin-top: 5px; }
+.lesson-fraction { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; max-width: 26rem; }
+.lesson-fraction span { padding: 10px; text-align: center; background: white; border: 2px solid #5740a0; border-radius: 7px; font-weight: 750; }
+.lesson-fraction span:nth-child(-n+2) { background: #d4c6ff; }

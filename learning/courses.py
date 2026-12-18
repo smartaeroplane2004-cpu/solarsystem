@@ -2,6 +2,7 @@
 from django.shortcuts import render
 
 from .arcade_data import ARCADES, GAMES
+from .teaching import STRETCH
 
 
 def course(request, curriculum, topic_id=None):
@@ -19,6 +20,7 @@ def course(request, curriculum, topic_id=None):
                 'id': identifier, 'title': title, 'paragraphs': paragraphs, 'exercise': exercise,
                 'answer': answer, 'level': level_name, 'art': activity['art'], 'game_name': game_name,
                 'game_art': game_art,
+                'stretch': STRETCH[subject][identifier],
                 'activity': {
                     **activity, 'gameName': game_name, 'instruction': instruction,
                     'key': f'{subject}:{identifier}',

@@ -13,6 +13,7 @@
         <div><p>{{ course.name }} · {{ lesson.level }}</p><h1>{{ lesson.title }}</h1></div>
         {% include 'learning/lesson_art.html' with art=lesson.art only %}
     </header>
+    <button type="button" class="arcade-primary" data-open-teacher hidden>Learn with the {{ course.name }} Teacher</button>
     <div class="arcade-lesson-controls" hidden>
         <label class="arcade-progress">Lesson progress <progress max="3" value="0"></progress><span aria-live="polite"></span></label>
         <nav class="arcade-level-nav" aria-label="Lesson steps">
@@ -32,6 +33,27 @@
             <button type="button" class="arcade-primary" id="walk-next">Next idea</button>
             <span id="walk-status" aria-live="polite"></span>
         </div>
+        {% with diagram=lesson.activity.lab %}
+            <figure class="lesson-map" aria-labelledby="diagram-title">
+                <figcaption id="diagram-title">{{ diagram.0 }}</figcaption>
+                {% if subject == 'mathematics' and lesson.id == 'foundations-2' %}
+                    <div class="lesson-fraction" role="img" aria-label="Four equal parts, with two shaded">
+                        <span>¼</span><span>¼</span><span>¼</span><span>¼</span>
+                    </div>
+                    <p>Two of the four equal parts are shaded. That’s 2/4, or 1/2.</p>
+                {% else %}
+                    <ol>
+                        {% for label, explanation in diagram.2 %}
+                            <li><strong>{{ label }}</strong><span>{{ explanation }}</span></li>
+                        {% endfor %}
+                    </ol>
+                {% endif %}
+            </figure>
+        {% endwith %}
+        <details class="arcade-original-exercise">
+            <summary>Try a stretch challenge</summary>
+            <p>{{ lesson.stretch }}</p>
+        </details>
     </section>
     <section class="arcade-step" data-arcade-step aria-labelledby="hands-on-title" hidden>
         <h2 id="hands-on-title" tabindex="-1">{{ lesson.activity.lab.0 }}</h2>

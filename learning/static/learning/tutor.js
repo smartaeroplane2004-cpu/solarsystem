@@ -30,6 +30,14 @@
     const prompts = widget.querySelector('.tutor-prompts');
     const status = widget.querySelector('.tutor-status');
     const contextLine = widget.querySelector('.tutor-context');
+    const teacherButton = document.querySelector('[data-open-teacher]');
+    if (teacherButton) {
+        teacherButton.hidden = false;
+        const title = teacherButton.textContent.replace('Learn with the ', '').trim();
+        widget.querySelector('.tutor-heading h2').textContent = title;
+        toggle.textContent = '✦ ' + title;
+        teacherButton.addEventListener('click', () => setOpen(true));
+    }
     const lessons = [...document.querySelectorAll('[data-tutor-lesson]')];
     const atlasName = body.dataset.tutorAtlas && document.getElementById('name');
     const farView = document.getElementById('system-view');

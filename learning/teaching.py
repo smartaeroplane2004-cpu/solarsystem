@@ -1,0 +1,36 @@
+﻿"""Optional extensions for learners ready to go beyond the lesson example."""
+
+STRETCH = {
+    'english': {
+        'foundations-1': 'Write a sentence with two verbs and one subject. Rewrite it with two subjects. Explain what changed.',
+        'foundations-2': 'Write two sentences where moving an apostrophe changes who owns something. Explain the difference.',
+        'foundations-3': 'Write two different inferences from the same clue. What extra evidence would help you choose between them?',
+        'foundations-4': 'Compare “ship” and “chip”. Identify which sound changed, then invent another pair that changes only one sound.',
+        'developing-1': 'Write two explanations for the same evidence. Which one supports your point more directly, and why?',
+        'developing-2': 'Write a fair counterargument to your thesis. Then revise your thesis to deal with its strongest point.',
+        'developing-3': 'Rewrite the same scene as a narrator and then as a poem. Explain what each form lets you show.',
+        'developing-4': 'Write the same request for a friend and a school principal. Explain what changes with the audience.',
+        'advanced-1': 'Translate a new example into modern English, then explain a nuance that your translation loses.',
+        'advanced-2': 'Plan two performances of the same line. How could a pause or gesture change what the audience understands?',
+        'advanced-3': 'Find one similarity and one tension between two texts. Build one claim that accounts for both.',
+        'advanced-4': 'Revise a sentence in two ways to change its emphasis. Explain which version fits your purpose best.',
+    },
+    'mathematics': {
+        'foundations-1': 'Use the digits 2, 4, 5 and 7 once each to make two two-digit numbers. What is the greatest possible difference? Explain why.',
+        'foundations-2': 'Find a fraction between one-third and one-half without using decimals. Prove it lies between them.',
+        'foundations-3': 'Invent two mixtures with the same ratio but different totals. Explain how you know they will taste the same.',
+        'foundations-4': 'Build two rectangles with the same perimeter but different areas. Explain how you chose the side lengths.',
+        'foundations-5': 'Two numbers add to 40. What happens to their difference if you add 3 to one and subtract 3 from the other?',
+        'foundations-6': 'Find three different rectangles made from 24 tiles. Explain how the dimensions relate to factors of 24.',
+        'developing-1': 'Build an equation with the same solution as 2x + 3 = 11, but with x on both sides. Justify each change.',
+        'developing-2': 'Compare (x + 4)² and (x + 3)(x + 5). Without substituting a value for x, show which is bigger.',
+        'developing-3': 'Create two lines that never meet. Then change one number so that they meet at exactly one point.',
+        'developing-4': 'A ladder is 10 m long and its foot is 6 m from a wall. What if all distances are scaled by 1.5? Justify how the height changes.',
+        'developing-5': 'Build two different right triangles with the same tangent ratio. Explain why their angles match.',
+        'advanced-1': 'Create a quadratic with roots 2 and 5. Then create a different quadratic with those same roots and justify why it works.',
+        'advanced-2': 'Give two distinct angles between 0 and 2π with the same sine. Use the unit circle to explain why.',
+        'advanced-3': 'Design two sets of five numbers with the same mean and different spreads. Explain what the mean hides.',
+        'advanced-4': 'Compare starting at 8 and doubling each step with starting at 8 and adding 10 each step. Explain why their long-run behaviour differs.',
+        'advanced-5': 'Find two different functions with the same derivative. Use an example to explain what the derivative leaves out.',
+    },
+}
