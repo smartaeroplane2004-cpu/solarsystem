@@ -1,4 +1,4 @@
-﻿{% extends 'learning/base.html' %}
+{% extends 'learning/base.html' %}
 {% load static %}
 {% block title %}{{ lesson.title }} | {{ course.name }}{% endblock %}
 {% block tutor_context %}{{ subject }}:{{ lesson.id }}{% endblock %}
@@ -7,16 +7,18 @@
 <script type="module" src="{% static 'learning/arcade-lesson.mjs' %}"></script>
 {% endblock %}
 {% block content %}
-<main class="page-shell arcade-page arcade-{{ subject }}">
+<main class="page-shell arcade-page arcade-{{ subject }} lesson-page">
     <a class="back-link" href="{% url subject_route %}#{{ lesson.id }}">← {{ course.name }} courses</a>
     <header class="arcade-hero">
         <div><p>{{ course.name }} · {{ lesson.level }}</p><h1>{{ lesson.title }}</h1></div>
         {% include 'learning/lesson_art.html' with art=lesson.art only %}
     </header>
     <aside class="lesson-coach" id="lesson-coach" aria-label="{{ course.name }} teacher" hidden>
-        {% include 'learning/lesson_art.html' with art=lesson.art only %}
-        <div class="lesson-coach-copy">
+        <div class="lesson-coach-heading">
+            {% include 'learning/lesson_art.html' with art=lesson.art only %}
             <strong>{{ course.name }} Teacher</strong>
+        </div>
+        <div class="lesson-coach-copy">
             <p id="lesson-coach-message"{% if subject == 'english' %} class="mission-sr"{% else %} role="status"{% endif %}></p>
             {% if subject == 'english' %}<div id="lesson-teacher-chat"></div>{% endif %}
             <div class="arcade-step-actions">
@@ -37,41 +39,45 @@
     </div>
     <section class="arcade-step" data-arcade-step aria-labelledby="explore-title">
         <h2 id="explore-title" tabindex="-1">Explore</h2>
-        <div class="arcade-walkthrough">
-            {% for idea in lesson.ideas %}
-                <article data-walk-page>
-                    <h3>Idea {{ forloop.counter }}</h3>
-                    <p class="lesson-key-point">{{ idea.0 }}</p>
-                    {% if idea|length > 1 %}
-                        <ul class="lesson-points">
-                            {% for point in idea|slice:"1:" %}<li>{{ point }}</li>{% endfor %}
-                        </ul>
+        <div class="lesson-explore-grid">
+            <div class="lesson-reading">
+                <div class="arcade-walkthrough">
+                    {% for idea in lesson.ideas %}
+                        <article data-walk-page>
+                            <h3>Idea {{ forloop.counter }}</h3>
+                            <p class="lesson-key-point">{{ idea.0 }}</p>
+                            {% if idea|length > 1 %}
+                                <ul class="lesson-points">
+                                    {% for point in idea|slice:"1:" %}<li>{{ point }}</li>{% endfor %}
+                                </ul>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+                <div class="arcade-step-actions" id="walk-controls" hidden>
+                    <button type="button" class="arcade-secondary" id="walk-back">Previous idea</button>
+                    <button type="button" class="arcade-primary" id="walk-next">Next idea</button>
+                    <span id="walk-status" aria-live="polite"></span>
+                </div>
+            </div>
+            {% with diagram=lesson.activity.lab %}
+                <figure class="lesson-map" aria-labelledby="diagram-title">
+                    <figcaption id="diagram-title">{{ diagram.0 }}</figcaption>
+                    {% if subject == 'mathematics' and lesson.id == 'foundations-2' %}
+                        <div class="lesson-fraction" role="img" aria-label="Four equal parts, with two shaded">
+                            <span>¼</span><span>¼</span><span>¼</span><span>¼</span>
+                        </div>
+                        <p>Two of the four equal parts are shaded. That’s 2/4, or 1/2.</p>
+                    {% else %}
+                        <ol>
+                            {% for label, explanation in diagram.2 %}
+                                <li><strong>{{ label }}</strong><span>{{ explanation }}</span></li>
+                            {% endfor %}
+                        </ol>
                     {% endif %}
-                </article>
-            {% endfor %}
+                </figure>
+            {% endwith %}
         </div>
-        <div class="arcade-step-actions" id="walk-controls" hidden>
-            <button type="button" class="arcade-secondary" id="walk-back">Previous idea</button>
-            <button type="button" class="arcade-primary" id="walk-next">Next idea</button>
-            <span id="walk-status" aria-live="polite"></span>
-        </div>
-        {% with diagram=lesson.activity.lab %}
-            <figure class="lesson-map" aria-labelledby="diagram-title">
-                <figcaption id="diagram-title">{{ diagram.0 }}</figcaption>
-                {% if subject == 'mathematics' and lesson.id == 'foundations-2' %}
-                    <div class="lesson-fraction" role="img" aria-label="Four equal parts, with two shaded">
-                        <span>¼</span><span>¼</span><span>¼</span><span>¼</span>
-                    </div>
-                    <p>Two of the four equal parts are shaded. That’s 2/4, or 1/2.</p>
-                {% else %}
-                    <ol>
-                        {% for label, explanation in diagram.2 %}
-                            <li><strong>{{ label }}</strong><span>{{ explanation }}</span></li>
-                        {% endfor %}
-                    </ol>
-                {% endif %}
-            </figure>
-        {% endwith %}
         <details class="arcade-original-exercise">
             <summary>Try a stretch challenge</summary>
             <p>{{ lesson.stretch }}</p>

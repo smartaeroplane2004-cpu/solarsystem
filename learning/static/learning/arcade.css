@@ -237,3 +237,35 @@
 .lesson-coach .mission-tutor-inline .tutor-message { max-width: 65ch; }
 .lesson-coach .mission-tutor-inline .tutor-form,
 .lesson-coach #walk-controls { margin-bottom: 8px; }
+
+.page-shell.lesson-page { width: min(1380px, calc(100% - clamp(28px, 6vw, 96px))); }
+.lesson-page .arcade-lesson-controls .arcade-level-nav { justify-content: center; }
+.lesson-page .arcade-lesson-controls .arcade-level-nav button { justify-content: center; flex: 1 1 9rem; }
+.lesson-explore-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(14px, 3vw, 30px);
+    align-items: start;
+}
+.lesson-explore-grid .lesson-map,
+.lesson-reading .arcade-walkthrough article { margin-top: 0; }
+.lesson-reading .arcade-walkthrough article { max-width: none; }
+.lesson-explore-grid .lesson-map ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+.lesson-explore-grid .lesson-fraction { max-width: none; }
+.lesson-page .lesson-coach {
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(14px, 2.5vw, 25px);
+}
+.lesson-coach-heading { display: flex; align-items: center; gap: 10px; color: var(--arcade-accent); }
+.lesson-coach-heading .arcade-art { width: 56px; flex: 0 0 56px; }
+.lesson-page .lesson-coach-copy,
+.lesson-page .lesson-coach .mission-tutor-inline { min-width: 0; }
+.lesson-page .lesson-coach-copy > p { max-width: 85ch; }
+.lesson-page .mission-tutor-inline .tutor-messages { padding-inline: 0; }
+.lesson-page .mission-tutor-inline .tutor-message-assistant { max-width: min(100%, 88ch); }
+.lesson-page .mission-tutor-inline .tutor-message-user { max-width: 78%; width: fit-content; margin-inline: auto 0; }
+.lesson-page .mission-tutor-inline .tutor-form { margin-top: 8px; }
+@media (max-width: 760px) {
+    .lesson-explore-grid { grid-template-columns: minmax(0, 1fr); }
+    .lesson-page .arcade-lesson-controls .arcade-level-nav button { flex-basis: 42%; }
+}
