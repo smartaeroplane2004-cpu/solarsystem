@@ -442,67 +442,76 @@ a.subject-row:hover { padding: 23px; background: #e0ecc9; transform: translateY(
 .league-table thead { color: var(--planner-ink); background: var(--planner-fill); }
 .league-own-row { background: var(--planner-fill); font-weight: 750; }
 
-.hub-navigation {
-    display: flex;
-    flex: 0 1 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-.hub-nav-menu { position: relative; }
-.hub-nav-menu summary, .hub-navigation > .site-nav-link {
+.site-header { position: relative; }
+.hub-menu-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 8px 15px;
-    border: 1px solid var(--line);
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 18px;
     border-radius: 14px;
-    background: #fff;
-    color: var(--ink);
-    font-weight: 650;
+    background: #21483b;
+    color: white;
+    font-weight: 750;
+    cursor: pointer;
+    list-style: none;
 }
-.hub-nav-menu summary { list-style: none; gap: 9px; cursor: pointer; }
-.hub-nav-menu summary::-webkit-details-marker { display: none; }
-.hub-nav-menu summary::after {
-    content: "";
-    width: 6px;
-    height: 6px;
-    margin-top: -3px;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
+.hub-menu-toggle::-webkit-details-marker { display: none; }
+.hub-menu-toggle:hover, .hub-nav-menu[open] .hub-menu-toggle { background: #326452; }
+.hub-menu-icon {
+    display: block;
+    inline-size: 18px;
+    block-size: 13px;
+    border-block: 2px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
 }
-.hub-nav-menu[open] summary::after { transform: translateY(3px) rotate(225deg); }
-.hub-nav-menu[open] summary, .hub-nav-menu summary:hover, .hub-navigation > .site-nav-link:hover { background: #e9f3e5; }
-.hub-nav-menu ul {
+.hub-nav-menu[open] .hub-menu-icon {
+    border: 0;
+    background:
+        linear-gradient(45deg, transparent 43%, currentColor 43% 57%, transparent 57%),
+        linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%);
+}
+.hub-menu-panel {
     position: absolute;
     z-index: 50;
-    inset-block-start: calc(100% + 6px);
-    inset-inline-start: 0;
-    min-width: 184px;
-    margin: 0;
-    padding: 6px;
-    list-style: none;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: white;
-    box-shadow: 0 12px 28px #192b2430;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: clamp(18px, 4vw, 60px);
+    max-height: min(70vh, 560px);
+    overflow: auto;
+    padding: clamp(20px, 5vw, 58px) max(20px, calc((100vw - 1080px) / 2));
+    border-bottom: 4px solid #a2c67d;
+    background: #18372e;
+    color: #f7f6ea;
+    box-shadow: 0 18px 28px #142b2250;
 }
-.hub-nav-menu li a {
+.hub-menu-panel h2 {
+    margin: 0 0 10px;
+    color: #c6e198;
+    font: 700 1rem/1.4 system-ui, sans-serif;
+}
+.hub-menu-panel ul { margin: 0; padding: 0; list-style: none; }
+.hub-menu-panel a, .hub-menu-panel button {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    width: 100%;
+    min-height: 48px;
     padding: 8px 10px;
+    border: 0;
     border-radius: 8px;
-    color: var(--ink);
+    background: transparent;
+    color: inherit;
+    font: 600 clamp(1rem, 2vw, 1.25rem)/1.25 system-ui, sans-serif;
     text-decoration: none;
+    text-align: left;
+    cursor: pointer;
 }
-.hub-nav-menu li a:hover, .hub-nav-menu li a:focus-visible { background: #edf1e5; }
-.hub-nav-menu summary:focus-visible, .hub-nav-menu a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-@media (max-width: 760px) {
-    .site-nav.hub-navigation { flex: 1 0 100%; flex-wrap: nowrap; }
-    .hub-navigation > :is(.hub-nav-menu, .site-nav-link) { flex: 1; width: auto; min-width: 0; }
-    .hub-navigation > .site-nav-link, .hub-nav-menu summary { padding-inline: 7px; font-size: .83rem; }
-    .hub-nav-menu:not(:first-child) ul { inset-inline: auto 0; }
+.hub-menu-panel :is(a, button):hover { background: #2a5041; }
+.hub-menu-panel :is(a, button):focus-visible { outline: 2px solid #c6e198; outline-offset: -2px; }
+.hub-menu-toggle:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+@media (max-width: 620px) {
+    .hub-menu-panel { grid-template-columns: minmax(0, 1fr); }
 }

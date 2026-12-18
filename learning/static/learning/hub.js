@@ -3,7 +3,7 @@
     const navigation = document.querySelector('.hub-navigation');
     if (navigation) {
         document.addEventListener('click', event => {
-            if (!navigation.contains(event.target)) {
+            if (!navigation.contains(event.target) || event.target.closest('.hub-menu-panel a')) {
                 navigation.querySelector('details[open]')?.removeAttribute('open');
             }
         });
