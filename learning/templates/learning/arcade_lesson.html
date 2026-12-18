@@ -17,11 +17,12 @@
         {% include 'learning/lesson_art.html' with art=lesson.art only %}
         <div class="lesson-coach-copy">
             <strong>{{ course.name }} Teacher</strong>
-            <p id="lesson-coach-message" role="status"></p>
+            <p id="lesson-coach-message"{% if subject == 'english' %} class="mission-sr"{% else %} role="status"{% endif %}></p>
+            {% if subject == 'english' %}<div id="lesson-teacher-chat"></div>{% endif %}
             <div class="arcade-step-actions">
                 <button type="button" class="arcade-secondary" id="lesson-voice" aria-pressed="false" hidden>Read aloud</button>
                 <button type="button" class="arcade-secondary" id="lesson-replay" hidden>Read again</button>
-                <button type="button" class="arcade-secondary" data-open-teacher hidden>Ask the teacher</button>
+                {% if subject != 'english' %}<button type="button" class="arcade-secondary" data-open-teacher hidden>Ask the teacher</button>{% endif %}
             </div>
         </div>
     </aside>

@@ -20,7 +20,13 @@
             </form>
         </section>
         <button type="button" class="tutor-toggle" aria-controls="mission-tutor-panel" aria-expanded="false">✦ Mission Control AI</button>`;
-    body.append(widget);
+    const inlineChat = document.getElementById('lesson-teacher-chat');
+    if (inlineChat) {
+        widget.classList.add('mission-tutor-inline');
+        inlineChat.append(widget);
+    } else {
+        body.append(widget);
+    }
     const panel = widget.querySelector('.tutor-panel');
     const toggle = widget.querySelector('.tutor-toggle');
     const form = widget.querySelector('form');
@@ -31,6 +37,13 @@
     const status = widget.querySelector('.tutor-status');
     const contextLine = widget.querySelector('.tutor-context');
     const teacherButton = document.querySelector('[data-open-teacher]');
+    if (inlineChat) {
+        widget.setAttribute('aria-label', 'English Teacher chat');
+        widget.querySelector('.tutor-heading').hidden = true;
+        toggle.hidden = true;
+        panel.hidden = false;
+        input.placeholder = 'Ask about this part of the lesson…';
+    }
     if (teacherButton) {
         teacherButton.hidden = false;
         const title = teacherButton.closest('#lesson-coach').getAttribute('aria-label');
@@ -65,6 +78,7 @@
         line.className = `tutor-message tutor-message-${role}`;
         line.textContent = value;
         messages.append(line);
+        if (inlineChat && messages.children.length > 32) messages.firstElementChild.remove();
         messages.scrollTop = messages.scrollHeight;
     }
 
@@ -79,8 +93,10 @@
         contextRequest = controller;
         csrfToken = null;
         sendButton.disabled = true;
-        history = [];
-        messages.replaceChildren();
+        if (!inlineChat) {
+            history = [];
+            messages.replaceChildren();
+        }
         prompts.replaceChildren();
         contextLine.textContent = '';
         status.textContent = 'Connecting…';
@@ -103,7 +119,8 @@
         } catch (error) {
             if (error.name !== 'AbortError') {
                 context = null;
-                status.textContent = 'Connection unavailable. Close and reopen the tutor to retry.';
+                status.textContent = inlineChat ? 'Chat is temporarily unavailable. You can keep going with the lesson.'
+                    : 'Connection unavailable. Close and reopen the tutor to retry.';
             }
         }
     }
@@ -128,7 +145,7 @@
             if (!response.ok) throw new Error(data.error || 'Try sending your message again.');
             if (controller.signal.aborted) return;
             addMessage('assistant', data.reply);
-            if (teacherButton) {
+            if (teacherButton || inlineChat) {
                 document.dispatchEvent(new CustomEvent('lesson-teacher-reply', { detail: data.reply }));
             }
             history = [...history, { role: 'user', content: message }, { role: 'assistant', content: data.reply }].slice(-6);
@@ -164,13 +181,19 @@
     toggle.addEventListener('click', () => setOpen(panel.hidden));
     widget.querySelector('.tutor-close').addEventListener('click', () => setOpen(false));
     panel.addEventListener('keydown', event => {
-        if (event.key === 'Escape') setOpen(false);
+        if (!inlineChat && event.key === 'Escape') setOpen(false);
     });
     form.addEventListener('submit', event => {
         event.preventDefault();
         send(input.value);
     });
     document.addEventListener('mission-context', loadContext);
+    if (inlineChat) {
+        document.addEventListener('lesson-teacher-guide', event => addMessage('assistant', event.detail));
+        const existingGuide = document.getElementById('lesson-coach-message').textContent;
+        if (existingGuide) addMessage('assistant', existingGuide);
+        loadContext();
+    }
     window.addEventListener('hashchange', loadContext);
     if (lessons.length) {
         let frame;

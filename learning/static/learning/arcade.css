@@ -214,3 +214,26 @@
 .lesson-points li::marker { color: var(--arcade-accent); }
 .lesson-check-question { font-size: 1.1rem; font-weight: 700; }
 .lesson-coach-copy > p { max-width: 65ch; }
+
+.lesson-coach .mission-tutor-inline {
+    position: static;
+    display: block;
+    width: 100%;
+    color: var(--arcade-ink);
+    pointer-events: auto;
+}
+.lesson-coach .mission-tutor-inline .tutor-panel {
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.lesson-coach .mission-tutor-inline .tutor-context,
+.lesson-coach .mission-tutor-inline .tutor-status { color: var(--arcade-ink); }
+.lesson-coach .mission-tutor-inline .tutor-context { display: none; }
+.lesson-coach .mission-tutor-inline .tutor-messages { max-height: 240px; min-height: 0; }
+.lesson-coach .mission-tutor-inline .tutor-message { max-width: 65ch; }
+.lesson-coach .mission-tutor-inline .tutor-form,
+.lesson-coach #walk-controls { margin-bottom: 8px; }

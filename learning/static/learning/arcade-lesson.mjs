@@ -29,6 +29,7 @@ function showStep(index, focus = true) {
     });
     meter.value = progress.steps;
     status.textContent = `${progress.steps} of 3 steps complete`;
+    if (inlineChat) walkControls.hidden = step !== 0;
     const guidance = [
         ideaPrompt(),
         labNext.disabled ? 'Try the activity below. Notice what changes as you go.' : 'You’ve finished this activity. Ready to check what you learned?',
@@ -55,8 +56,12 @@ const ideas = [...document.querySelectorAll('[data-walk-page]')];
 const walkNext = document.getElementById('walk-next');
 const walkBack = document.getElementById('walk-back');
 const walkStatus = document.getElementById('walk-status');
+const walkControls = document.getElementById('walk-controls');
+const inlineChat = document.getElementById('lesson-teacher-chat');
+if (inlineChat) inlineChat.after(walkControls);
 let idea = 0;
 function ideaPrompt() {
+    if (inlineChat) return ideas[idea].querySelector('.lesson-key-point').textContent.trim();
     if (idea === 0) return 'Start with the key point, then read the details below.';
     return 'Read this idea next. How does it connect to what you just learned?';
 }
@@ -67,6 +72,7 @@ function ideaNarration() {
 
 function showIdea() {
     ideas.forEach((article, index) => { article.hidden = index !== idea; });
+    if (inlineChat) ideas[idea].querySelector('.lesson-key-point').classList.add('mission-sr');
     walkBack.disabled = idea === 0;
     walkNext.textContent = idea === ideas.length - 1 ? 'Continue to the activity' : 'Next idea';
     walkStatus.textContent = `Idea ${idea + 1} of ${ideas.length}`;
@@ -111,6 +117,6 @@ unlock.addEventListener('click', () => completeStep(2));
 for (const control of nav) {
     control.addEventListener('click', () => showStep(Number(control.dataset.lessonStep)));
 }
-document.getElementById('walk-controls').hidden = false;
+walkControls.hidden = false;
 document.querySelector('.arcade-lesson-controls').hidden = false;
 showStep(progress.steps, false);

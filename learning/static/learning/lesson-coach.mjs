@@ -21,6 +21,7 @@ export function createCoach() {
     function say(words, aloud = true, spokenWords = words) {
         message.textContent = words;
         narration = spokenWords;
+        document.dispatchEvent(new CustomEvent('lesson-teacher-guide', { detail: words }));
         if (aloud) speak(narration);
     }
 
