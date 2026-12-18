@@ -1,5 +1,20 @@
 (() => {
     'use strict';
+    const navigation = document.querySelector('.hub-navigation');
+    if (navigation) {
+        document.addEventListener('click', event => {
+            if (!navigation.contains(event.target)) {
+                navigation.querySelector('details[open]')?.removeAttribute('open');
+            }
+        });
+        navigation.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            const menu = navigation.querySelector('details[open]');
+            if (!menu) return;
+            menu.open = false;
+            menu.querySelector('summary').focus();
+        });
+    }
     const spark = document.getElementById('new-prompt');
     if (spark) {
         const prompts = [

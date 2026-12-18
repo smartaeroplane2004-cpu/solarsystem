@@ -20,18 +20,28 @@
             <span class="brand-mark" aria-hidden="true">S</span>
             <span>Study Hub</span>
         </a>
-        <nav class="site-nav" aria-label="Main navigation">
-            <a class="site-nav-link" href="{% url 'learning:timetable' %}">Daily Timetable</a>
-            <a class="site-nav-link" href="{% url 'learning:notices' %}">Notice Board</a>
-            <a class="site-nav-link" href="{% url 'learning:public_calendar' %}">Public Calendar</a>
+        <nav class="site-nav hub-navigation" aria-label="Main navigation">
+            <details class="hub-nav-menu" name="study-hub-navigation">
+                <summary>Plan</summary>
+                <ul>
+                    <li><a href="{% url 'learning:timetable' %}">Daily Timetable</a></li>
+                    <li><a href="{% url 'learning:notices' %}">Notice Board</a></li>
+                    <li><a href="{% url 'learning:public_calendar' %}">Public Calendar</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'learning:schedule' %}">Schedule</a></li>
+                    {% endif %}
+                </ul>
+            </details>
+            <details class="hub-nav-menu" name="study-hub-navigation">
+                <summary>Explore</summary>
+                <ul>
+                    <li><a href="{% url 'learning:home' %}#subjects-title">Subjects</a></li>
+                    <li><a href="{% url 'learning:solar_system' %}">Solar System</a></li>
+                </ul>
+            </details>
             {% if user.is_authenticated %}
-                <a class="site-nav-link" href="{% url 'learning:schedule' %}">Schedule</a>
                 <a class="site-nav-link" href="{% url 'learning:leaderboard' %}">Leaderboard</a>
             {% endif %}
-            <a class="site-nav-link" href="{% url 'learning:solar_system' %}">
-                <span>✦ Solar System</span>
-                <span aria-hidden="true">&#8599;</span>
-            </a>
         </nav>
         <nav class="account-nav" aria-label="Account">
             {% if user.is_authenticated %}

@@ -441,3 +441,68 @@ a.subject-row:hover { padding: 23px; background: #e0ecc9; transform: translateY(
 .league-table :is(th, td) { padding: 10px; border-bottom: 1px solid var(--planner-edge); }
 .league-table thead { color: var(--planner-ink); background: var(--planner-fill); }
 .league-own-row { background: var(--planner-fill); font-weight: 750; }
+
+.hub-navigation {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.hub-nav-menu { position: relative; }
+.hub-nav-menu summary, .hub-navigation > .site-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 15px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 650;
+}
+.hub-nav-menu summary { list-style: none; gap: 9px; cursor: pointer; }
+.hub-nav-menu summary::-webkit-details-marker { display: none; }
+.hub-nav-menu summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.hub-nav-menu[open] summary::after { transform: translateY(3px) rotate(225deg); }
+.hub-nav-menu[open] summary, .hub-nav-menu summary:hover, .hub-navigation > .site-nav-link:hover { background: #e9f3e5; }
+.hub-nav-menu ul {
+    position: absolute;
+    z-index: 50;
+    inset-block-start: calc(100% + 6px);
+    inset-inline-start: 0;
+    min-width: 184px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 12px 28px #192b2430;
+}
+.hub-nav-menu li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+}
+.hub-nav-menu li a:hover, .hub-nav-menu li a:focus-visible { background: #edf1e5; }
+.hub-nav-menu summary:focus-visible, .hub-nav-menu a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (max-width: 760px) {
+    .site-nav.hub-navigation { flex: 1 0 100%; flex-wrap: nowrap; }
+    .hub-navigation > :is(.hub-nav-menu, .site-nav-link) { flex: 1; width: auto; min-width: 0; }
+    .hub-navigation > .site-nav-link, .hub-nav-menu summary { padding-inline: 7px; font-size: .83rem; }
+    .hub-nav-menu:not(:first-child) ul { inset-inline: auto 0; }
+}
